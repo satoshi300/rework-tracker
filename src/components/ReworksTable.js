@@ -1,0 +1,43 @@
+import React from "react"
+
+
+function ReworksTable({ reworks, customers, addresses }) {
+
+    return (
+        <section >
+            <h1>Rework Tracker</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job number</th>
+                        <th>Customer</th>
+                        <th>Address</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {reworks.map(item => {
+                        const customer =customers.find(customer => customer.id ===item.customerId)
+                        const address =addresses.find(address => address.id ===item.addressId)
+                        return (
+                            <tr key={item.id}>
+                                <td>{item?.jobNumber}</td>
+                                <td>{customer?.name}</td>
+                                <td>{address?.streetAddress} {address?.suburb} {address?.state} {address?.postcode}</td>
+                                <td>{item?.notes} </td>
+                                <td>{item?.status} </td>
+                                <td>{item?.scheduledAt}</td>
+                            </tr>
+                        );
+                    })}
+
+
+                </tbody>
+            </table>
+        </section>
+    );
+}
+
+export default ReworksTable;

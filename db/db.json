@@ -3,6 +3,10 @@
         {
             "id": "c1",
             "name": "Alex Taylor"
+        },
+        {
+            "id": "c2",
+            "name": "Jordan Smith"
         }
     ],
     "addresses": [
@@ -12,6 +16,13 @@
             "suburb": "Noosa Heads",
             "state": "QLD",
             "postcode": "4567"
+        },
+        {
+            "id": "a2",
+            "streetAddress": "24 Sample Avenue",
+            "suburb": "Example Suburb",
+            "state": "QLD",
+            "postcode": "4000"
         }
     ],
     "reworks": [
@@ -25,6 +36,17 @@
             "scheduledAt": "2026-11-18 09:000",
             "isPaid": true,
             "paidAmount": 75
+        },
+        {
+            "id": "rw2",
+            "customerId": "c2",
+            "addressId": "a2",
+            "jobNumber": "RW-002",
+            "notes": "Adjust kitchen cabinet doors and replace a damaged hinge.",
+            "status": "Scheduled",
+            "scheduledAt": "2026-11-20T10:30:00+10:00",
+            "isPaid": false,
+            "paidAmount": null
         }
     ]
 }

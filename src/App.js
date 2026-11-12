@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 
+import ReworksTable from './components/ReworksTable';
+
 import './App.css';
 
 function App() {
@@ -24,15 +26,10 @@ function App() {
       .then(data => setReworks(data))
   }, [])
 
-  const reworkCustomer = customers.find(customer => customer.id === reworks[0]?.customerId)
-  const reworkAddress = addresses.find(address => address.id === reworks[0]?.addressId)
 
   return (
     <main className='App'>
-      <h1>Rework Tracker</h1>
-      <p> {reworkCustomer?.name}</p>
-      <p> {reworkAddress?.streetAddress} {reworkAddress?.suburb} {reworkAddress?.state} {reworkAddress?.postcode}</p>
-      <p> {reworks[0]?.jobNumber} {reworks[0]?.notes} {reworks[0]?.scheduledAt} {reworks[0]?.status}</p>
+      <ReworksTable reworks={reworks} customers={customers} addresses={addresses} />
     </main>
   );
 }
