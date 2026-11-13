@@ -19,8 +19,8 @@ function ReworksTable({ reworks, customers, addresses }) {
                 </thead>
                 <tbody>
                     {reworks.map(item => {
-                        const customer =customers.find(customer => customer.id ===item.customerId)
-                        const address =addresses.find(address => address.id ===item.addressId)
+                        const customer = customers.find(customer => customer.id === item.customerId)
+                        const address = addresses.find(address => address.id === item.addressId)
                         return (
                             <tr key={item.id}>
                                 <td>{item?.jobNumber}</td>
@@ -32,8 +32,6 @@ function ReworksTable({ reworks, customers, addresses }) {
                             </tr>
                         );
                     })}
-
-
                 </tbody>
             </table>
         </section>
