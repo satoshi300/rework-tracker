@@ -1,4 +1,12 @@
 import { useState, useEffect } from 'react';
+import {
+  HashRouter as Router,
+  Switch,
+  Route,
+  Link
+} from 'react-router-dom';
+
+import { getCustomers, getAddresses, getReworks } from './providers/provider';
 
 import ReworksTable from './components/ReworksTable';
 import ReworkForm from './components/ReworkForm';
@@ -12,23 +20,20 @@ function App() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    fetch('http://localhost:3000/customers')
-      .then(resp => resp.json())
+    getCustomers()
       .then(data => setCustomers(data))
-      .catch((err) => setError("Failed to load data"))
+      .catch(() => setError("Failed to load data"))
   }, [])
 
   useEffect(() => {
-    fetch('http://localhost:3000/addresses')
-      .then(resp => resp.json())
+    getAddresses()
       .then(data => setAddresses(data))
-      .catch((err) => setError("Failed to load data"))
+      .catch(() => setError("Failed to load data"))
   }, [])
   useEffect(() => {
-    fetch('http://localhost:3000/reworks')
-      .then(resp => resp.json())
+    getReworks()
       .then(data => setReworks(data))
-      .catch((err) => setError("Failed to load data"))
+      .catch(() => setError("Failed to load data"))
   }, [])
 
   const handleReworkAdded = (newRework) => {
@@ -36,12 +41,31 @@ function App() {
   }
 
   return (
-    <main className='App'>
-      {error && <p>{error} </p>}
-      {!error && <ReworksTable reworks={reworks} customers={customers} addresses={addresses} />}
-      <ReworkForm customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} />
+    <Router>
+      <nav>
+        <ul>
+          <li> Go to <Link to="/customers">Customers</Link></li>
+          <li> Go to <Link to="/addresses">Addresses</Link></li>
+          <li> Go to <Link to="/">Reworks</Link></li>
+        </ul>
+      </nav>
+      <Switch>
+        <Route exact path="/">
+          <main className='App'>
+            {!error && <ReworksTable reworks={reworks} customers={customers} addresses={addresses} />}
+            {error && <p>{error} </p>}
+            <ReworkForm customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} />
+          </main>
+        </Route>
+        <Route exact path="/customers">
+          <h2>Customers</h2>
 
-    </main>
+        </Route>
+        <Route exact path="/addresses">
+          <h2>Addresses</h2>
+        </Route>
+      </Switch>
+    </Router>
   );
 }
 

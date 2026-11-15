@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 
+import { addRework } from "../providers/provider";
+
 
 function ReworkForm({ customers, addresses, onReworkAdded }) {
 
@@ -23,14 +25,7 @@ function ReworkForm({ customers, addresses, onReworkAdded }) {
         }
         console.log(newRework)
 
-        fetch('http://localhost:3000/reworks', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(newRework)
-        })
-            .then(resp => resp.json())
+        addRework(newRework)
             .then(data => {
                 onReworkAdded(data);
                 setJobNumber('');
