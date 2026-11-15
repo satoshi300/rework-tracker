@@ -16,12 +16,23 @@ export const getReworks = () => {
 }
 
 export const addRework = (newRework) => {
-      return fetch('http://localhost:3000/reworks', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(newRework)
-        })
-            .then(resp => resp.json())
+    return fetch('http://localhost:3000/reworks', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(newRework)
+    })
+        .then(resp => resp.json())
+}
+
+export const addCustomer = (newCustomer) => {
+    return fetch('http://localhost:3000/customers', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(newCustomer)
+    })
+        .then(resp => resp.json())
 }
