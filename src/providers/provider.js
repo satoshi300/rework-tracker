@@ -36,3 +36,14 @@ export const addCustomer = (newCustomer) => {
     })
         .then(resp => resp.json())
 }
+
+export const addAddress = (newAddress) => {
+    return fetch('http://localhost:3000/addresses', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(newAddress)
+    })
+        .then(resp => resp.json())
+}

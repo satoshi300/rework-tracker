@@ -11,6 +11,7 @@ import { getCustomers, getAddresses, getReworks } from './providers/provider';
 import ReworksTable from './components/ReworksTable';
 import ReworkForm from './components/ReworkForm';
 import { CustomerForm } from './components/CustomerForm';
+import { AddressForm } from './components/AddressForm';
 
 import './App.css';
 
@@ -45,6 +46,10 @@ function App() {
     setCustomers([...customers, newCustomer])
   }
 
+  const handleAddressAdded = (newAddress) => {
+    setAddresses([...addresses, newAddress])
+  }
+
   return (
     <Router>
       <nav>
@@ -71,6 +76,8 @@ function App() {
         </Route>
         <Route exact path="/addresses">
           <h2>Addresses</h2>
+          <AddressForm onAddressAdded={handleAddressAdded} />
+
           <ul>
             {addresses.map(address => <li key={address.id}>{address.streetAddress} {address.suburb} {address.state} {address.postcode}</li>)}
           </ul>

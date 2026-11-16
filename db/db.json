@@ -31,6 +31,48 @@
       "suburb": "Example Suburb",
       "state": "QLD",
       "postcode": "4000"
+    },
+    {
+      "streetAddress": "16 Coraki Street",
+      "suburb": "Battery Hill",
+      "postcode": "4551",
+      "state": "QLD",
+      "id": "S98AZML"
+    },
+    {
+      "streetAddress": "16 Coraki Street",
+      "suburb": "Battery Hill",
+      "postcode": "4551",
+      "state": "QLD",
+      "id": "mHVZNsv"
+    },
+    {
+      "streetAddress": "16 Coraki Street",
+      "suburb": "Battery Hill",
+      "postcode": "4551",
+      "state": "QLD",
+      "id": "ITSWPkL"
+    },
+    {
+      "streetAddress": "16 Coraki Street",
+      "suburb": "Battery Hill",
+      "postcode": "4551",
+      "state": "VIC",
+      "id": "JzQe32i"
+    },
+    {
+      "streetAddress": "16 Coraki Street",
+      "suburb": "Battery Hill",
+      "postcode": "4551",
+      "state": "NSW",
+      "id": "t-W4aAR"
+    },
+    {
+      "streetAddress": "16 Coraki Street",
+      "suburb": "Battery Hill",
+      "postcode": "4551",
+      "state": "TAS",
+      "id": "Z-dXAtl"
     }
   ],
   "reworks": [
