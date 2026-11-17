@@ -1,22 +1,26 @@
 
+const apiCustomers = 'http://localhost:3000/customers';
+const apiAddresses = 'http://localhost:3000/addresses';
+const apiReworks = 'http://localhost:3000/reworks';
+
 export const getCustomers = () => {
-    return fetch('http://localhost:3000/customers')
+    return fetch(apiCustomers)
         .then(resp => resp.json())
 
 }
 
 export const getAddresses = () => {
-    return fetch('http://localhost:3000/addresses')
+    return fetch(apiAddresses)
         .then(resp => resp.json())
 }
 
 export const getReworks = () => {
-    return fetch('http://localhost:3000/reworks')
+    return fetch(apiReworks)
         .then(resp => resp.json())
 }
 
 export const addRework = (newRework) => {
-    return fetch('http://localhost:3000/reworks', {
+    return fetch(apiReworks, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -27,7 +31,7 @@ export const addRework = (newRework) => {
 }
 
 export const addCustomer = (newCustomer) => {
-    return fetch('http://localhost:3000/customers', {
+    return fetch(apiCustomers, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -38,7 +42,7 @@ export const addCustomer = (newCustomer) => {
 }
 
 export const addAddress = (newAddress) => {
-    return fetch('http://localhost:3000/addresses', {
+    return fetch(apiAddresses, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -46,4 +50,14 @@ export const addAddress = (newAddress) => {
         body: JSON.stringify(newAddress)
     })
         .then(resp => resp.json())
+}
+
+export const deleteCustomer = (id) => {
+    return fetch(`${apiCustomers}/${id}`, {
+        method: 'DELETE',
+    })
+        .then(resp => {
+            if (!resp.ok){
+                throw new Error(`HTTP error! Status: ${resp.status}`)
+            } })
 }
