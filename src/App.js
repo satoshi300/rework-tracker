@@ -6,13 +6,12 @@ import {
   Link
 } from 'react-router-dom';
 
-import { getCustomers, getAddresses, getReworks } from './providers/provider';
+import { getCustomers, getAddresses, getReworks, deleteCustomer, updateCustomer } from './providers/provider';
 
 import ReworksTable from './components/ReworksTable';
 import ReworkForm from './components/ReworkForm';
 import { CustomerForm } from './components/CustomerForm';
 import { AddressForm } from './components/AddressForm';
-import { deleteCustomer } from './providers/provider';
 
 import './App.css';
 
@@ -20,6 +19,8 @@ function App() {
   const [customers, setCustomers] = useState([])
   const [addresses, setAddresses] = useState([])
   const [reworks, setReworks] = useState([])
+  const [editCustomerId, setEditCustomerId] = useState(null)
+  const [editCustomerName, setEditCustomerName] = useState('')
   const [error, setError] = useState(null)
 
   useEffect(() => {
@@ -65,6 +66,26 @@ function App() {
       .catch(() => setError("Failed to delete customer"))
   }
 
+  const handleCustomerEdit = (id) => {
+    setEditCustomerId(id)
+    const customerToEdit = customers.find(customer => customer.id === id)
+    setEditCustomerName(customerToEdit.name)
+  }
+
+  const handleCustomerSave = (id) => {
+    if (editCustomerName.trim() === '') {
+      alert('Customer name is required');
+      return;
+    }
+    updateCustomer(id, { name: editCustomerName.trim() })
+      .then(data => {
+        setCustomers(customers.map(customer => customer.id === data.id ? data : customer));
+        setEditCustomerId(null)
+      })
+      .catch(err => console.error(err));
+  }
+
+
   return (
     <Router>
       <nav>
@@ -86,7 +107,12 @@ function App() {
           <h2>Customers</h2>
           <CustomerForm onCustomerAdded={handleCustomerAdded} />
           <ul>
-            {customers.map(customer => <li key={customer.id}>{customer.name} <button type="button" onClick={() => handleCustomerDelete(customer.id)}>Delete</button>
+            {customers.map(customer => <li key={customer.id}>{editCustomerId === customer.id ?
+              <input type="text" value={editCustomerName} onChange={e => setEditCustomerName(e.target.value)} /> : customer.name}
+              {editCustomerId === customer.id && <button type='button' onClick={() => setEditCustomerId(null)}>Cancel</button>}
+              {editCustomerId === customer.id && <button type='button' onClick={() => handleCustomerSave(customer.id)}>Save</button>}
+              <button type="button" onClick={() => handleCustomerDelete(customer.id)}>Delete</button>
+              <button type="button" onClick={() => handleCustomerEdit(customer.id)}>Edit</button>
             </li>)}
           </ul>
         </Route>

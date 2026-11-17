@@ -57,7 +57,18 @@ export const deleteCustomer = (id) => {
         method: 'DELETE',
     })
         .then(resp => {
-            if (!resp.ok){
+            if (!resp.ok) {
                 throw new Error(`HTTP error! Status: ${resp.status}`)
-            } })
+            }
+        })
+}
+
+export const updateCustomer = (id, updatedCustomer) => {
+    return fetch(`${apiCustomers}/${id}`, {
+        method: 'PATCH', headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(updatedCustomer)
+    })
+        .then(resp => resp.json())
 }
