@@ -3,15 +3,15 @@ import {
   HashRouter as Router,
   Switch,
   Route,
-  Link
 } from 'react-router-dom';
 
 import { getCustomers, getAddresses, getReworks, deleteCustomer, updateCustomer } from './providers/provider';
+import { ReworksPage } from './components/ReworksPage';
+import { CustomerPage } from './components/CustomerPage';
 
-import ReworksTable from './components/ReworksTable';
-import ReworkForm from './components/ReworkForm';
+import { AddressesPage } from './components/AddressesPage';
+import { Navigation } from './components/Navigation';
 import { CustomerForm } from './components/CustomerForm';
-import { AddressForm } from './components/AddressForm';
 
 import './App.css';
 
@@ -91,43 +91,30 @@ function App() {
   }
 
 
+
+
   return (
     <Router>
-      <nav>
-        <ul>
-          <li> Go to <Link to="/customers">Customers</Link></li>
-          <li> Go to <Link to="/addresses">Addresses</Link></li>
-          <li> Go to <Link to="/">Reworks</Link></li>
-        </ul>
-      </nav>
+      <Navigation />
       <Switch>
         <Route exact path="/">
-          <main className='App'>
-            {!error && <ReworksTable reworks={reworks} customers={customers} addresses={addresses} />}
-            {error && <p>{error} </p>}
-            <ReworkForm customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} />
-          </main>
+          <ReworksPage reworks={reworks} error={error} customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} />
         </Route>
         <Route exact path="/customers">
-          <h2>Customers</h2>
-          <CustomerForm onCustomerAdded={handleCustomerAdded} />
-          <ul>
-            {customers.map(customer => <li key={customer.id}>{editCustomerId === customer.id ?
-              <input type="text" value={editCustomerName} onChange={e => setEditCustomerName(e.target.value)} /> : customer.name}
-              {editCustomerId === customer.id && <button type='button' onClick={() => setEditCustomerId(null)}>Cancel</button>}
-              {editCustomerId === customer.id && <button type='button' onClick={() => handleCustomerSave(customer.id)}>Save</button>}
-              <button type="button" onClick={() => handleCustomerDelete(customer.id)}>Delete</button>
-              <button type="button" onClick={() => handleCustomerEdit(customer.id)}>Edit</button>
-            </li>)}
-          </ul>
+          <CustomerPage
+            customers={customers}
+            handleCustomerAdded={handleCustomerAdded}
+            editCustomerId={editCustomerId}
+            editCustomerName={editCustomerName}
+            setEditCustomerName={setEditCustomerName}
+            setEditCustomerId={setEditCustomerId}
+            handleCustomerSave={handleCustomerSave}
+            handleCustomerDelete={handleCustomerDelete}
+            handleCustomerEdit={handleCustomerEdit}
+          />
         </Route>
         <Route exact path="/addresses">
-          <h2>Addresses</h2>
-          <AddressForm onAddressAdded={handleAddressAdded} />
-
-          <ul>
-            {addresses.map(address => <li key={address.id}>{address.streetAddress} {address.suburb} {address.state} {address.postcode}</li>)}
-          </ul>
+          <AddressesPage handleAddressAdded={handleAddressAdded} addresses={addresses} />
         </Route>
       </Switch>
     </Router>
