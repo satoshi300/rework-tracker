@@ -1,4 +1,3 @@
-
 const apiCustomers = 'http://localhost:3000/customers';
 const apiAddresses = 'http://localhost:3000/addresses';
 const apiReworks = 'http://localhost:3000/reworks';

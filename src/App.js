@@ -34,6 +34,7 @@ function App() {
       .then(data => setAddresses(data))
       .catch(() => setError("Failed to load data"))
   }, [])
+
   useEffect(() => {
     getReworks()
       .then(data => setReworks(data))
@@ -58,8 +59,12 @@ function App() {
       alert("Cannot delete a customer assigned to reworks.");
       return;
     }
+    if (!window.confirm("Are you sure you want to delete this customer?")) {
+      return
+    }
     deleteCustomer(id)
       .then(() => {
+
         alert("Customer deleted.")
         setCustomers(customers.filter(customer => customer.id !== id))
       })
