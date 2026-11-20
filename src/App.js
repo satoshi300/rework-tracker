@@ -5,13 +5,12 @@ import {
   Route,
 } from 'react-router-dom';
 
-import { getCustomers, getAddresses, getReworks, deleteCustomer, updateCustomer } from './providers/provider';
+import { getCustomers, getAddresses, getReworks } from './providers/provider';
 import { ReworksPage } from './components/ReworksPage';
 import { CustomerPage } from './components/CustomerPage';
 
 import { AddressesPage } from './components/AddressesPage';
 import { Navigation } from './components/Navigation';
-import { CustomerForm } from './components/CustomerForm';
 
 import './App.css';
 
@@ -19,8 +18,6 @@ function App() {
   const [customers, setCustomers] = useState([])
   const [addresses, setAddresses] = useState([])
   const [reworks, setReworks] = useState([])
-  const [editCustomerId, setEditCustomerId] = useState(null)
-  const [editCustomerName, setEditCustomerName] = useState('')
   const [error, setError] = useState(null)
 
   useEffect(() => {
@@ -53,46 +50,6 @@ function App() {
     setAddresses([...addresses, newAddress])
   }
 
-  const handleCustomerDelete = (id) => {
-    const hasRework = reworks.some((rework) => rework.customerId === id)
-    if (hasRework) {
-      alert("Cannot delete a customer assigned to reworks.");
-      return;
-    }
-    if (!window.confirm("Are you sure you want to delete this customer?")) {
-      return
-    }
-    deleteCustomer(id)
-      .then(() => {
-
-        alert("Customer deleted.")
-        setCustomers(customers.filter(customer => customer.id !== id))
-      })
-      .catch(() => setError("Failed to delete customer"))
-  }
-
-  const handleCustomerEdit = (id) => {
-    setEditCustomerId(id)
-    const customerToEdit = customers.find(customer => customer.id === id)
-    setEditCustomerName(customerToEdit.name)
-  }
-
-  const handleCustomerSave = (id) => {
-    if (editCustomerName.trim() === '') {
-      alert('Customer name is required');
-      return;
-    }
-    updateCustomer(id, { name: editCustomerName.trim() })
-      .then(data => {
-        setCustomers(customers.map(customer => customer.id === data.id ? data : customer));
-        setEditCustomerId(null)
-      })
-      .catch(err => console.error(err));
-  }
-
-
-
-
   return (
     <Router>
       <Navigation />
@@ -103,14 +60,6 @@ function App() {
         <Route exact path="/customers">
           <CustomerPage
             customers={customers}
-            handleCustomerAdded={handleCustomerAdded}
-            editCustomerId={editCustomerId}
-            editCustomerName={editCustomerName}
-            setEditCustomerName={setEditCustomerName}
-            setEditCustomerId={setEditCustomerId}
-            handleCustomerSave={handleCustomerSave}
-            handleCustomerDelete={handleCustomerDelete}
-            handleCustomerEdit={handleCustomerEdit}
           />
         </Route>
         <Route exact path="/addresses">

@@ -1,26 +1,24 @@
 {
   "customers": [
     {
-      "id": "c1",
-      "name": "Alex Taylor"
-    },
-    {
-      "id": "c2",
-      "name": "Jordan Smith"
+      "name": "Michal Wasiak",
+      "addressId": "89_7O7K",
+      "id": 4
     },
     {
       "name": "Michal Wasiak",
-      "id": "r9z2aZW"
-    },
-    {
-      "name": "Alojzy",
       "addressId": "a2",
-      "id": "XDcntBc"
+      "id": 5
     },
     {
-      "name": "John",
+      "name": "John Doe",
       "addressId": "S98AZML",
-      "id": "893O7jz"
+      "id": 6
+    },
+    {
+      "name": "Alex Taylor",
+      "addressId": "a2",
+      "id": 7
     }
   ],
   "addresses": [
@@ -51,77 +49,25 @@
       "postcode": "4551",
       "state": "QLD",
       "id": "mHVZNsv"
+    },
+    {
+      "streetAddress": "25 Bandon Tce",
+      "suburb": "Marino",
+      "postcode": "5049",
+      "state": "SA",
+      "id": "cH_X_L3"
+    },
+    {
+      "streetAddress": "2B Baruls Rd",
+      "suburb": "Marino",
+      "postcode": "5049",
+      "state": "SA",
+      "id": "89_7O7K"
     }
   ],
   "reworks": [
     {
-      "id": "rw1",
-      "customerId": "c1",
-      "addressId": "a1",
-      "jobNumber": "RW-001",
-      "notes": "Return to site to fit two missing wardrobe handles.",
-      "status": "Scheduled",
-      "scheduledAt": "2026-11-18 09:000",
-      "isPaid": true,
-      "paidAmount": 75
-    },
-    {
-      "id": "rw2",
-      "customerId": "c2",
-      "addressId": "a2",
-      "jobNumber": "RW-002",
-      "notes": "Adjust kitchen cabinet doors and replace a damaged hinge.",
-      "status": "Scheduled",
-      "scheduledAt": "2026-11-20T10:30:00+10:00",
-      "isPaid": false,
-      "paidAmount": null
-    },
-    {
-      "jobNumber": "MAW1000",
-      "scheduledAt": "2026-12-02T11:45",
-      "customerId": "c1",
-      "addressId": "a2",
-      "paidAmount": null,
-      "isPaid": false,
-      "status": "Scheduled",
-      "notes": "",
-      "id": "XLq0elY"
-    },
-    {
-      "jobNumber": "MAW1000",
-      "scheduledAt": "2026-11-26T22:38",
-      "customerId": "c1",
-      "addressId": "a2",
-      "paidAmount": null,
-      "isPaid": false,
-      "status": "Scheduled",
-      "notes": "",
-      "id": "Qpr58lk"
-    },
-    {
       "id": "hA8J7bs"
-    },
-    {
-      "jobNumber": "MAW1023",
-      "scheduledAt": "2026-11-03T17:49",
-      "customerId": "c2",
-      "addressId": "a1",
-      "paidAmount": null,
-      "isPaid": false,
-      "status": "Scheduled",
-      "notes": "",
-      "id": "_cwwW9j"
-    },
-    {
-      "jobNumber": "MAW1099",
-      "scheduledAt": "2027-01-31T13:00",
-      "customerId": "c1",
-      "addressId": "a1",
-      "paidAmount": null,
-      "isPaid": false,
-      "status": "Scheduled",
-      "notes": "",
-      "id": "ohpWUYJ"
     }
   ]
 }

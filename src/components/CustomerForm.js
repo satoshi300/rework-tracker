@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react"
 
 import { addCustomer, getAddresses } from "../providers/provider"
 
-export const CustomerForm = ({ onCustomerAdded }) => {
+export const CustomerForm = ({ loadCustomers }) => {
     const [fullName, setFullName] = useState('')
     const [addressId, setAddressId] = useState('');
     const [addresses, setAddresses] = useState([])
@@ -24,7 +24,8 @@ export const CustomerForm = ({ onCustomerAdded }) => {
 
         addCustomer(newCustomer)
             .then(data => {
-                onCustomerAdded(data);
+                loadCustomers();
+                // onCustomerAdded(data);
                 setFullName('');
             })
             .catch((err) => console.error(err))
@@ -36,9 +37,7 @@ export const CustomerForm = ({ onCustomerAdded }) => {
 
     const handleAddressIdChange = (e) => {
         setAddressId(e.target.value)
-        console.log(e.target.value)
     }
-    console.log('test')
 
     return (
         <form onSubmit={handleSubmit}>
