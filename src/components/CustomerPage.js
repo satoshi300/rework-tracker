@@ -68,7 +68,8 @@ export const CustomerPage = () => {
             alert("Cannot delete customer: reworks have not been loaded.");
             return;
         }
-        const hasRework = reworks.some((rework) => rework.customerId === id);
+        const hasRework = reworks.some(rework => String(rework.customerId) === String(id)
+        );
         if (hasRework) {
             alert("Cannot delete a customer assigned to reworks.");
             return;

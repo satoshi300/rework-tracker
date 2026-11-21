@@ -67,7 +67,15 @@
   ],
   "reworks": [
     {
-      "id": "hA8J7bs"
+      "jobNumber": "MAW1000",
+      "scheduledAt": "2026-11-26T12:07",
+      "customerId": "7",
+      "addressId": "a1",
+      "paidAmount": null,
+      "isPaid": false,
+      "status": "Scheduled",
+      "notes": "install new handles",
+      "id": 1
     }
   ]
 }

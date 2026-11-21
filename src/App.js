@@ -42,20 +42,21 @@ function App() {
     setReworks([...reworks, newRework])
   }
 
-  const handleCustomerAdded = (newCustomer) => {
-    setCustomers([...customers, newCustomer])
-  }
-
   const handleAddressAdded = (newAddress) => {
     setAddresses([...addresses, newAddress])
   }
 
+  const handleReworkUpdated = (updatedRework) => {  
+    setReworks(reworks.map(rework => rework.id === updatedRework.id ? updatedRework : rework))
+  }
+
   return (
     <Router>
+      <h1>Rework Tracker</h1>
       <Navigation />
       <Switch>
         <Route exact path="/">
-          <ReworksPage reworks={reworks} error={error} customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} />
+          <ReworksPage reworks={reworks} error={error} customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} onReworkUpdated={handleReworkUpdated} />
         </Route>
         <Route exact path="/customers">
           <CustomerPage

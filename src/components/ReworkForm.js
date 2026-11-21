@@ -1,14 +1,15 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
-import { addRework } from "../providers/provider";
+import { addRework, updateRework } from "../providers/provider";
 
 
-function ReworkForm({ customers, addresses, onReworkAdded }) {
+function ReworkForm({ customers, addresses, onReworkAdded, editedRework, onReworkUpdated, onEditFinished }) {
 
     const [jobNumber, setJobNumber] = useState('');
     const [scheduledAt, setScheduledAt] = useState('')
     const [customerId, setCustomerId] = useState('')
     const [addressId, setAddressId] = useState('')
+    const [notes, setNotes] = useState('')
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -21,20 +22,55 @@ function ReworkForm({ customers, addresses, onReworkAdded }) {
             paidAmount: null,
             isPaid: false,
             status: 'Scheduled',
-            notes: '',
+            notes: notes,
         }
+
         console.log(newRework)
 
-        addRework(newRework)
-            .then(data => {
-                onReworkAdded(data);
-                setJobNumber('');
-                setCustomerId('');
-                setAddressId('');
-                setScheduledAt('');
-            })
-            .catch((err) => console.error(err))
-    };
+        if (editedRework) {
+            console.log('editedRework:', editedRework);
+            const updatedRework = {
+                jobNumber: jobNumber,
+                scheduledAt: scheduledAt,
+                customerId: customerId,
+                addressId: addressId,
+                notes: notes,
+            }
+            updateRework(editedRework.id, updatedRework)
+                .then(data => {
+                    onReworkUpdated(data)
+                    onEditFinished();
+                })
+                .catch((err) => console.error(err))
+        } else {
+            addRework(newRework)
+                .then(data => {
+                    onReworkAdded(data);
+                    setJobNumber('');
+                    setCustomerId('');
+                    setAddressId('');
+                    setScheduledAt('');
+                    setNotes('');
+
+                })
+                .catch((err) => console.error(err))
+        };
+    }
+    useEffect(() => {
+        if (editedRework) {
+            setJobNumber(editedRework.jobNumber)
+            setAddressId(editedRework.addressId)
+            setCustomerId(editedRework.customerId)
+            setScheduledAt(editedRework.scheduledAt)
+            setNotes(editedRework.notes)
+        } else {
+            setJobNumber('');
+            setCustomerId('');
+            setAddressId('');
+            setScheduledAt('');
+            setNotes('');
+        }
+    }, [editedRework])
 
     const handleChange = (e) => {
         setJobNumber(e.target.value)
@@ -44,6 +80,16 @@ function ReworkForm({ customers, addresses, onReworkAdded }) {
         setScheduledAt(e.target.value)
     }
 
+    const handleNotesChange = (e) => {
+        setNotes(e.target.value)
+    }
+
+    // const handleCustomerEdit = (id) => {
+    //     setEditCustomerId(id);
+    //     const customerToEdit = customers.find(customer => customer.id === id);
+    //     setEditCustomerName(customerToEdit.name);
+    //     setEditCustomerAddressId(customerToEdit.addressId ?? '');
+    // }
 
     return (
         <form onSubmit={handleSubmit}>
@@ -62,6 +108,9 @@ function ReworkForm({ customers, addresses, onReworkAdded }) {
                     {addresses.map(address => <option key={address.id} value={address.id}>{address.streetAddress} {address.suburb} {address.state} {address.postcode}</option>)}
                 </select>
             </label>
+            <label htmlFor="notes">Notes: <input type="text" id="notes" value={notes} onChange={handleNotesChange} required /></label>
+
+            <button type="button" onClick={onEditFinished}>Cancel</button>
             <button type="submit">Submit</button>
         </form>
     )
@@ -69,3 +118,4 @@ function ReworkForm({ customers, addresses, onReworkAdded }) {
 }
 
 export default ReworkForm;
+

@@ -1,11 +1,12 @@
 import React from "react"
 
 
-function ReworksTable({ reworks, customers, addresses }) {
+function ReworksTable({ reworks, customers, addresses, onEdit }) {
+
 
     return (
         <section >
-            <h1>Rework Tracker</h1>
+
             <table>
                 <thead>
                     <tr>
@@ -15,11 +16,13 @@ function ReworksTable({ reworks, customers, addresses }) {
                         <th>Description</th>
                         <th>Status</th>
                         <th>Date</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {reworks.map(item => {
-                        const customer = customers.find(customer => customer.id === item.customerId)
+                        const customer = customers.find(customer => String(customer.id) === String(item.customerId))
+
                         const address = addresses.find(address => address.id === item.addressId)
                         return (
                             <tr key={item.id}>
@@ -29,6 +32,7 @@ function ReworksTable({ reworks, customers, addresses }) {
                                 <td>{item?.notes} </td>
                                 <td>{item?.status} </td>
                                 <td>{item?.scheduledAt}</td>
+                                <td><button type="button" onClick={() => onEdit(item)}>Edit</button></td>
                             </tr>
                         );
                     })}

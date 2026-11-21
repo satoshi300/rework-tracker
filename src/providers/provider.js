@@ -71,3 +71,14 @@ export const updateCustomer = (id, updatedCustomer) => {
     })
         .then(resp => resp.json())
 }
+
+export const updateRework = (id, updatedRework) => {
+    return fetch(`${apiReworks}/${id}`, {
+        method: 'PATCH', headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(updatedRework)
+    })
+        .then(resp => resp.json())
+}
+
