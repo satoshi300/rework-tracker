@@ -6,12 +6,14 @@ import { addRework, updateRework } from "../providers/provider";
 function ReworkForm({ customers, addresses, onReworkAdded, editedRework, onReworkUpdated, onEditFinished }) {
 
     const [jobNumber, setJobNumber] = useState('');
-    const [scheduledAt, setScheduledAt] = useState('')
-    const [customerId, setCustomerId] = useState('')
-    const [addressId, setAddressId] = useState('')
-    const [notes, setNotes] = useState('')
+    const [scheduledAt, setScheduledAt] = useState('');
+    const [customerId, setCustomerId] = useState('');
+    const [addressId, setAddressId] = useState('');
+    const [notes, setNotes] = useState('');
+    const [error, setError] = useState('');
 
     const handleSubmit = (e) => {
+        setError('')
         e.preventDefault();
 
         const newRework = {
@@ -25,10 +27,7 @@ function ReworkForm({ customers, addresses, onReworkAdded, editedRework, onRewor
             notes: notes,
         }
 
-        console.log(newRework)
-
         if (editedRework) {
-            console.log('editedRework:', editedRework);
             const updatedRework = {
                 jobNumber: jobNumber,
                 scheduledAt: scheduledAt,
@@ -41,7 +40,7 @@ function ReworkForm({ customers, addresses, onReworkAdded, editedRework, onRewor
                     onReworkUpdated(data)
                     onEditFinished();
                 })
-                .catch((err) => console.error(err))
+                .catch(() => setError("Failed to update rework."))
         } else {
             addRework(newRework)
                 .then(data => {
@@ -53,9 +52,10 @@ function ReworkForm({ customers, addresses, onReworkAdded, editedRework, onRewor
                     setNotes('');
 
                 })
-                .catch((err) => console.error(err))
+                .catch(() => setError("Failed to add rework."))
         };
     }
+    
     useEffect(() => {
         if (editedRework) {
             setJobNumber(editedRework.jobNumber)
@@ -84,13 +84,6 @@ function ReworkForm({ customers, addresses, onReworkAdded, editedRework, onRewor
         setNotes(e.target.value)
     }
 
-    // const handleCustomerEdit = (id) => {
-    //     setEditCustomerId(id);
-    //     const customerToEdit = customers.find(customer => customer.id === id);
-    //     setEditCustomerName(customerToEdit.name);
-    //     setEditCustomerAddressId(customerToEdit.addressId ?? '');
-    // }
-
     return (
         <form onSubmit={handleSubmit}>
             <label htmlFor="jobNumber">Job number: <input type="text" id="jobNumber" value={jobNumber} onChange={handleChange} required /></label>
@@ -109,12 +102,11 @@ function ReworkForm({ customers, addresses, onReworkAdded, editedRework, onRewor
                 </select>
             </label>
             <label htmlFor="notes">Notes: <input type="text" id="notes" value={notes} onChange={handleNotesChange} required /></label>
-
-            <button type="button" onClick={onEditFinished}>Cancel</button>
+            {editedRework && <button type="button" onClick={onEditFinished}>Cancel</button>}
             <button type="submit">Submit</button>
+            {error && <p>{error}</p>}
         </form>
     )
-
 }
 
 export default ReworkForm;
