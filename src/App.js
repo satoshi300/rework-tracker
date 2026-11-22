@@ -54,11 +54,15 @@ function App() {
     if (!window.confirm("Are you sure you want to delete this rework?")) {
       return;
     }
-    deleteRework(id)
+    return deleteRework(id)
       .then(() => {
         setReworks(reworks.filter(rework => rework.id !== id))
+        return true;
       })
-      .catch(() => setError("Failed to delete rework."))
+      .catch(() => {
+        setError("Failed to delete rework.")
+        return false;
+      })
   }
 
   return (

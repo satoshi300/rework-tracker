@@ -68,47 +68,36 @@
   "reworks": [
     {
       "jobNumber": "MAW1000",
-      "scheduledAt": "2026-11-26T12:07",
-      "customerId": "7",
+      "scheduledAt": "2026-11-25T11:57",
+      "customerId": "5",
       "addressId": "a1",
       "paidAmount": null,
       "isPaid": false,
       "status": "Scheduled",
-      "notes": "install new handles",
+      "notes": "Add test",
       "id": 1
     },
     {
       "jobNumber": "MAW1023",
-      "scheduledAt": "2026-12-01T12:00",
+      "scheduledAt": "2026-11-27T11:00",
       "customerId": "6",
+      "addressId": "mHVZNsv",
+      "paidAmount": null,
+      "isPaid": false,
+      "status": "Scheduled",
+      "notes": "install new handles",
+      "id": 2
+    },
+    {
+      "jobNumber": "MAW1001",
+      "scheduledAt": "2026-12-03T10:50",
+      "customerId": "7",
       "addressId": "89_7O7K",
       "paidAmount": null,
       "isPaid": false,
       "status": "Scheduled",
-      "notes": "Add test",
-      "id": 2
-    },
-    {
-      "jobNumber": "KNW10000",
-      "scheduledAt": "2026-11-30T12:00",
-      "customerId": "5",
-      "addressId": "cH_X_L3",
-      "paidAmount": null,
-      "isPaid": false,
-      "status": "Scheduled",
-      "notes": "Add test",
+      "notes": "Test drawers",
       "id": 3
-    },
-    {
-      "jobNumber": "NLW1000",
-      "scheduledAt": "2027-01-02T12:46",
-      "customerId": "6",
-      "addressId": "S98AZML",
-      "paidAmount": null,
-      "isPaid": false,
-      "status": "Scheduled",
-      "notes": "Add test",
-      "id": 4
     }
   ]
 }

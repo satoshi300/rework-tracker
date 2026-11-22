@@ -21,13 +21,20 @@ export const ReworksPage = ({ customers, addresses, onReworkAdded, error, rework
             fullAddress.includes(normalizeQuery))
     })
 
+    const handleDelete = async (id) => {
+        const wasDeleted = await onReworkDelete(id);
+        if (wasDeleted === true && editedRework?.id === id) {
+            setEditedRework(null)
+        }
+    }
+
     return (
         <main className='App'>
             <h2>Search: </h2>
             <input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
             {!error && filteredReworks.length === 0 && <p>No reworks found.</p>}
             <h2>Reworks: </h2>
-            {!error && <ReworksTable reworks={filteredReworks} customers={customers} addresses={addresses} onEdit={setEditedRework} onDelete={onReworkDelete} />}
+            {!error && <ReworksTable reworks={filteredReworks} customers={customers} addresses={addresses} onEdit={setEditedRework} onDelete={handleDelete} />}
             {error && <p>{error} </p>}
             <ReworkForm customers={customers} addresses={addresses} onReworkAdded={onReworkAdded} editedRework={editedRework} onReworkUpdated={onReworkUpdated}
                 onEditFinished={() => setEditedRework(null)} />
