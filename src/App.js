@@ -5,7 +5,7 @@ import {
   Route,
 } from 'react-router-dom';
 
-import { getCustomers, getAddresses, getReworks } from './providers/provider';
+import { getCustomers, getAddresses, getReworks, deleteRework } from './providers/provider';
 import { ReworksPage } from './components/ReworksPage';
 import { CustomerPage } from './components/CustomerPage';
 
@@ -46,8 +46,19 @@ function App() {
     setAddresses([...addresses, newAddress])
   }
 
-  const handleReworkUpdated = (updatedRework) => {  
+  const handleReworkUpdated = (updatedRework) => {
     setReworks(reworks.map(rework => rework.id === updatedRework.id ? updatedRework : rework))
+  }
+
+  const handleDeleteRework = (id) => {
+    if (!window.confirm("Are you sure you want to delete this rework?")) {
+      return;
+    }
+    deleteRework(id)
+      .then(() => {
+        setReworks(reworks.filter(rework => rework.id !== id))
+      })
+      .catch(() => setError("Failed to delete rework."))
   }
 
   return (
@@ -56,7 +67,7 @@ function App() {
       <Navigation />
       <Switch>
         <Route exact path="/">
-          <ReworksPage reworks={reworks} error={error} customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} onReworkUpdated={handleReworkUpdated} />
+          <ReworksPage reworks={reworks} error={error} customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} onReworkUpdated={handleReworkUpdated} onReworkDelete={handleDeleteRework} />
         </Route>
         <Route exact path="/customers">
           <CustomerPage

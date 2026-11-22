@@ -1,7 +1,8 @@
 import React from "react"
+import { deleteRework } from "../providers/provider";
 
 
-function ReworksTable({ reworks, customers, addresses, onEdit }) {
+function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
 
 
     return (
@@ -32,13 +33,16 @@ function ReworksTable({ reworks, customers, addresses, onEdit }) {
                                 <td>{item?.notes} </td>
                                 <td>{item?.status} </td>
                                 <td>{item?.scheduledAt}</td>
-                                <td><button type="button" onClick={() => onEdit(item)}>Edit</button></td>
+                                <td>
+                                    <button type="button" onClick={() => onEdit(item)}>Edit</button>
+                                    <button type="button" onClick={() => onDelete(item.id)}>Delete</button>
+                                </td>
                             </tr>
                         );
                     })}
                 </tbody>
             </table>
-        </section>
+        </section >
     );
 }
 

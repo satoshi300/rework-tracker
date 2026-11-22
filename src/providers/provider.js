@@ -82,3 +82,13 @@ export const updateRework = (id, updatedRework) => {
         .then(resp => resp.json())
 }
 
+export const deleteRework = (id) => {
+    return fetch(`${apiReworks}/${id}`, {
+        method: 'DELETE',
+    })
+        .then(resp => {
+            if (!resp.ok) {
+                throw new Error(`HTTP error! Status: ${resp.status}`)
+            }
+        })
+}
