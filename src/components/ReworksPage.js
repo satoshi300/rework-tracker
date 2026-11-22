@@ -7,6 +7,8 @@ export const ReworksPage = ({ customers, addresses, onReworkAdded, error, rework
     const [editedRework, setEditedRework] = useState(null)
     const [searchQuery, setSearchQuery] = useState('')
 
+    const normalizeQuery = searchQuery.toLowerCase().trim()
+
     const filteredReworks = reworks.filter(rework => {
         const customer = customers.find(customer => String(customer.id) === String(rework.customerId)
         )
@@ -14,11 +16,10 @@ export const ReworksPage = ({ customers, addresses, onReworkAdded, error, rework
         const fullAddress = `${address?.streetAddress ?? ''} ${address?.suburb ?? ''} ${address?.state ?? ''} ${address?.postcode ?? ''}`.toLowerCase();
 
         return (
-            rework.jobNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            customer?.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            fullAddress.includes(searchQuery.toLowerCase()))
+            rework.jobNumber.toLowerCase().includes(normalizeQuery) ||
+            customer?.name.toLowerCase().includes(normalizeQuery) ||
+            fullAddress.includes(normalizeQuery))
     })
-    // const filteredCustomers=customers.filter(customer=>customer.id.toLowerCase().find())
 
     return (
         <main className='App'>
