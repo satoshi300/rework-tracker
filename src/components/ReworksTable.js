@@ -4,7 +4,6 @@ import { deleteRework } from "../providers/provider";
 
 function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
 
-
     return (
         <section >
 

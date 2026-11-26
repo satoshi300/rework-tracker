@@ -55,7 +55,7 @@ function ReworkForm({ customers, addresses, onReworkAdded, editedRework, onRewor
                 .catch(() => setError("Failed to add rework."))
         };
     }
-    
+
     useEffect(() => {
         if (editedRework) {
             setJobNumber(editedRework.jobNumber)
@@ -84,13 +84,20 @@ function ReworkForm({ customers, addresses, onReworkAdded, editedRework, onRewor
         setNotes(e.target.value)
     }
 
+    const handleCustomerChange = (e) => {
+        setCustomerId(e.target.value)
+        const customerFound = customers.find(customer => String(customer.id) === e.target.value)
+        setAddressId(customerFound?.addressId??'')
+    }
+
+
     return (
         <form onSubmit={handleSubmit}>
             <label htmlFor="jobNumber">Job number: <input type="text" id="jobNumber" value={jobNumber} onChange={handleChange} required /></label>
             <label htmlFor="date">Date: <input type="datetime-local" id="date" value={scheduledAt} onChange={handleDateChange} required /></label>
 
             <label htmlFor="customerId">Customer:
-                <select name="customers" id="customerId" value={customerId} onChange={e => setCustomerId(e.target.value)} required>
+                <select name="customers" id="customerId" value={customerId} onChange={handleCustomerChange} required>
                     <option value="">Select a customer</option>
                     {customers.map(customer => <option key={customer.id} value={customer.id} >{customer.name}</option>)}
                 </select>

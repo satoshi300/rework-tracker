@@ -13,6 +13,7 @@ import { AddressesPage } from './components/AddressesPage';
 import { Navigation } from './components/Navigation';
 
 import './App.css';
+import LoadOutlookComponent from './components/LoadOutlookCalendar';
 
 function App() {
   const [customers, setCustomers] = useState([])
@@ -70,6 +71,9 @@ function App() {
       <h1>Rework Tracker</h1>
       <Navigation />
       <Switch>
+        <Route path='/download'>
+          <LoadOutlookComponent />
+        </Route>
         <Route exact path="/">
           <ReworksPage reworks={reworks} error={error} customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} onReworkUpdated={handleReworkUpdated} onReworkDelete={handleDeleteRework} />
         </Route>

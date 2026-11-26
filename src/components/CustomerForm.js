@@ -11,7 +11,6 @@ export const CustomerForm = ({ loadCustomers }) => {
     useEffect(() => {
         getAddresses()
             .then(data => setAddresses(data))
-        // .catch(() => setError("Failed to load data"))
     }, [])
 
     const handleSubmit = (e) => {
@@ -25,7 +24,6 @@ export const CustomerForm = ({ loadCustomers }) => {
         addCustomer(newCustomer)
             .then(data => {
                 loadCustomers();
-                // onCustomerAdded(data);
                 setFullName('');
             })
             .catch((err) => console.error(err))
