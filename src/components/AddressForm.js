@@ -1,12 +1,12 @@
-import React, { useState } from "react"
+import React, { useState } from "react";
 
-import { addAddress } from "../providers/provider"
+import { addAddress } from "../providers/provider";
 
-export const AddressForm = ({ onAddressAdded }) => {
-    const [streetAddress, setStreetAddress] = useState('');
-    const [postcode, setPostcode] = useState('');
-    const [suburb, setSuburb] = useState('');
-    const [region, setRegion] = useState('');
+export const AddressForm = ({ onAddressAdded, initialAddress }) => {
+    const [streetAddress, setStreetAddress] = useState(initialAddress?.streetAddress ?? '');
+    const [postcode, setPostcode] = useState(initialAddress?.postcode ?? '');
+    const [suburb, setSuburb] = useState(initialAddress?.suburb ?? '');
+    const [State, setState] = useState(initialAddress?.state ?? '');
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -14,7 +14,7 @@ export const AddressForm = ({ onAddressAdded }) => {
             streetAddress: streetAddress,
             suburb: suburb,
             postcode: postcode,
-            state: region,
+            state: State,
         }
 
         addAddress(newAddress)
@@ -23,13 +23,13 @@ export const AddressForm = ({ onAddressAdded }) => {
                 setStreetAddress('');
                 setPostcode('');
                 setSuburb('');
-                setRegion('');
+                setState('');
             })
             .catch((err) => console.error(err))
     }
 
     const handleChange = (e) => {
-        setRegion(e.target.value)
+        setState(e.target.value)
 
     }
 
@@ -46,7 +46,7 @@ export const AddressForm = ({ onAddressAdded }) => {
                 <input type="text" id="postcode" value={postcode} onChange={(e) => setPostcode(e.target.value)} required />
             </label>
             <label htmlFor="addressState">State:
-                <select name="addressState" id="addressState" value={region} onChange={handleChange} required>
+                <select name="addressState" id="addressState" value={State} onChange={handleChange} required>
                     <option value="">Select a state</option>
                     <option value="QLD">QLD</option>
                     <option value="NSW">NSW</option>

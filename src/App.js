@@ -13,9 +13,9 @@ import { AddressesPage } from './components/AddressesPage';
 import { Navigation } from './components/Navigation';
 
 import './App.css';
-import LoadOutlookComponent from './components/LoadOutlookCalendar';
+import { LoadOutlookComponent } from './components/LoadOutlookCalendar';
 
-function App() {
+export const App = () => {
   const [customers, setCustomers] = useState([])
   const [addresses, setAddresses] = useState([])
   const [reworks, setReworks] = useState([])
@@ -90,4 +90,3 @@ function App() {
   );
 }
 
-export default App;

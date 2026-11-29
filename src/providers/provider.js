@@ -18,6 +18,13 @@ export const getReworks = () => {
         .then(resp => resp.json())
 }
 
+export const isSetRework = (jobNumber) => {
+    return fetch(`${apiReworks}?jobNumber=${jobNumber}`)
+        .then(resp => resp.json())
+        .then(data => data.length > 0 ? true : false)
+
+}
+
 export const addRework = (newRework) => {
     return fetch(apiReworks, {
         method: 'POST',
