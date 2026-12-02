@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import data from "../calendarData";
 import ICAL from "ical.js";
-import { isSetRework, addRework, getAddresses } from "../providers/provider";
+import { isSetRework, addRework, getAddresses, isSetCustomer, isSetAddress, addAddress, addCustomer } from "../providers/provider";
 import { AddressForm } from "./AddressForm";
 
 
@@ -39,6 +39,9 @@ export const LoadOutlookComponent = () => {
 
         const parsedReworks = []
 
+        const normalize = value =>
+            String(value ?? '').toLowerCase().trim().replace(/\s+/g, ' ');
+
         for (const vevent of vevents) {
             const event = new ICAL.Event(vevent);
             const jobNumber = event.summary.split(' ')[0];
@@ -48,19 +51,54 @@ export const LoadOutlookComponent = () => {
             const stateAndPostcode = (addressLines[2] ?? '').split(' ');
             const isPostcodeOnly = /^\d{4}$/.test(stateAndPostcode[0] ?? '');
 
+
+            // podobnie z customer dodac tylko name 
+            const suggestedName = {
+                name: customerName,
+            }
+
+
+            if (!customerName?.trim()) {
+                continue;
+            }
+
             const suggestedAddress = {
-                streetAddress: addressLines[0] ?? '',
-                suburb: addressLines[1] ?? '',
-                state: isPostcodeOnly ? '' : (stateAndPostcode[0] ?? ''),
-                postcode: isPostcodeOnly
+                streetAddress: normalize(addressLines[0] ?? ''),
+                suburb: normalize(addressLines[1] ?? ''),
+                // state: normalize(isPostcodeOnly ? '' : (stateAndPostcode[0] ?? '')),
+                state: normalize(isPostcodeOnly ? 'QLD' : (stateAndPostcode[0] || 'QLD')).toUpperCase(),
+                postcode: normalize(isPostcodeOnly
                     ? (stateAndPostcode[0] ?? '')
-                    : (stateAndPostcode[1] ?? '')
+                    : (stateAndPostcode[1] ?? ''))
             };
-            console.log(addressLines)
+
+            // podobnie bedziemy sprawdzac dostepnbosc klienta tylko jeden warunek name
+
+            const restAddress = await isSetAddress(suggestedAddress.streetAddress, suggestedAddress.postcode, suggestedAddress.suburb)
+            console.log(restAddress, 'address')
+
+
+            const restCustomerName = await isSetCustomer(suggestedName.name)
+
+            // podobny warunek bedzie w customer, jelsi istnieje to pobieramy ID jaesli nie to tworzymy i zapisujemy ID utwrzonego
+
+            if (restAddress) {
+                suggestedAddress.id = restAddress;
+            } else {
+                const resp = await addAddress(suggestedAddress)
+                suggestedAddress.id = resp.id
+            }
+
+            if (restCustomerName) {
+                suggestedName.id = restCustomerName;
+            } else {
+                const resp = await addCustomer(suggestedName)
+                suggestedName.id = resp.id
+            }
 
             const scheduledAt = event.startDate.toJSDate();
 
-            const normalizedLocation = location.toLowerCase().trim().replace(/\s+/g, ' ')
+            // const normalizedLocation = location.toLowerCase().trim().replace(/\s+/g, ' ')
 
             // const scheduledAt = event.startDate.toJSDate().toLocaleString('en-AU', {
             //     timeZone: 'Australia/Brisbane'
@@ -69,42 +107,40 @@ export const LoadOutlookComponent = () => {
 
             if (event.summary.includes("Rework / Warranty")) {
 
-                const normalize = value =>
-                    String(value ?? '').toLowerCase().trim().replace(/\s+/g, ' ');
 
-                const matchingAddress = addresses.filter(address => {
-                    const streetMatches =
-                        normalize(address.streetAddress) === normalize(suggestedAddress.streetAddress);
+                // const matchingAddress = addresses.filter(address => {
+                //     const streetMatches =
+                //         normalize(address.streetAddress) === normalize(suggestedAddress.streetAddress);
 
-                    const suburbMatches =
-                        normalize(address.suburb) === normalize(suggestedAddress.suburb);
+                //     const suburbMatches =
+                //         normalize(address.suburb) === normalize(suggestedAddress.suburb);
 
-                    const postcodeMatches =
-                        normalize(address.postcode) === normalize(suggestedAddress.postcode);
+                //     const postcodeMatches =
+                //         normalize(address.postcode) === normalize(suggestedAddress.postcode);
 
-                    const stateMatches =
-                        normalize(suggestedAddress.state) === '' ||
-                        normalize(address.state) === normalize(suggestedAddress.state);
+                //     const stateMatches =
+                //         normalize(suggestedAddress.state) === '' ||
+                //         normalize(address.state) === normalize(suggestedAddress.state);
 
-                    return streetMatches && suburbMatches && postcodeMatches && stateMatches;
-                });
+                //     return streetMatches && suburbMatches && postcodeMatches && stateMatches;
+                // });
 
-                let addressId = null;
+                // let addressId = null;
 
-                if (matchingAddress.length === 1) {
-                    addressId = matchingAddress[0].id
-                }
+                // if (matchingAddress.length === 1) {
+                //     addressId = matchingAddress[0].id
+                // }
 
-                console.log(normalizedLocation, matchingAddress);
+                // console.log(normalizedLocation, matchingAddress);
 
-
+                // add customerId
                 const importedRework = {
                     jobNumber: jobNumber,
-                    customerName: customerName,
-                    location: location,
+                    // customerName: customerName,
+                    // location: location,
                     scheduledAt: scheduledAt,
-                    addressId: addressId,
-                    suggestedAddress: suggestedAddress,
+                    addressId: suggestedAddress.id,
+                    customerId: suggestedName.id,
                     uid: event.uid,
                 }
 
@@ -114,14 +150,15 @@ export const LoadOutlookComponent = () => {
                 console.log(parseDate)
                 console.log('===')
 
+
                 // if (parseDate > timestamp) {
-                parsedReworks.push(importedRework)
-                //     isSetRework(jobNumber)
-                //         .then(resp => {
-                //             if (!resp) {
-                //                 addRework(importedRework)
-                //             }
-                //         })
+                // parsedReworks.push(importedRework)
+                isSetRework(jobNumber)
+                    .then(resp => {
+                        if (!resp) {
+                            addRework(importedRework)
+                        }
+                    })
                 // }
             }
         }

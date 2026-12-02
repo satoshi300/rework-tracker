@@ -13,6 +13,18 @@ export const getAddresses = () => {
         .then(resp => resp.json())
 }
 
+export const isSetAddress = (street, postcode, suburb) => {
+    return fetch(`${apiAddresses}?streetAddress=${encodeURIComponent(street)}&postcode=${encodeURIComponent(postcode)}&suburb=${encodeURIComponent(suburb)}`)
+        .then(resp => resp.json())
+        .then(data => data.length > 0 ? data[0].id : false)
+}
+
+export const isSetCustomer = (name) => {
+    return fetch(`${apiCustomers}?name=${encodeURIComponent(name)}`)
+        .then(resp => resp.json())
+        .then(data => data.length > 0 ? data[0].id : false)
+}
+
 export const getReworks = () => {
     return fetch(apiReworks)
         .then(resp => resp.json())
@@ -22,7 +34,6 @@ export const isSetRework = (jobNumber) => {
     return fetch(`${apiReworks}?jobNumber=${jobNumber}`)
         .then(resp => resp.json())
         .then(data => data.length > 0 ? true : false)
-
 }
 
 export const addRework = (newRework) => {
