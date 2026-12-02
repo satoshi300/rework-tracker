@@ -1,70 +1,78 @@
-    git push --set-upstream origin main# Getting Started with Create React App
+﻿# Rework Tracker
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> Work in progress. This project is currently being designed and developed. It is not finished or ready for production use.
 
-## Available Scripts
+Rework Tracker is a React portfolio project developed as part of a mentored learning programme. It helps organise repair and follow-up jobs, customer details, site addresses and appointment dates.
 
-In the project directory, you can run:
+The project is being built incrementally to practise React, JavaScript, forms, routing and communication with a REST API. Features, data structures and the interface may change during development.
 
-### `npm start`
+## Current functionality
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Display reworks with related customer and address details.
+- Add, edit and delete reworks.
+- Search by job number, customer name or address.
+- Add, edit and delete customers, with confirmation and checks for assigned reworks.
+- Add addresses and select a customer's default address.
+- Automatically select the customer's address in the rework form.
+- Parse Outlook calendar exports in iCalendar (`.ics`) format.
+- Preview calendar events and display appointment times in Brisbane time.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Features under development
 
-### `npm test`
+Calendar import is experimental. Matching customers and addresses, avoiding duplicates, reviewing incomplete data and preparing imported records for the database are still being refined.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The current calendar workflow uses a local data file. It is not a live Microsoft Graph integration or automatic Outlook synchronisation. Import actions may write records to the local JSON database, so use test data while evaluating this feature.
 
-### `npm run build`
+## Technology
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- React and JavaScript
+- React Router
+- JSON Server as a local mock REST API
+- ical.js for calendar parsing
+- CSS
+- Create React App tooling
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Run locally
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Install dependencies:
 
-### `npm run eject`
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Start the mock API in one terminal:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npx json-server --watch ./db/db.json --port 3000
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Keep it running, then start React in another terminal:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm start
+```
 
-## Learn More
+Accept the prompt to use another port when port 3000 is occupied. The React app will normally run at `http://localhost:3001`, while the API stays at `http://localhost:3000`.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The API provides three collections: `customers`, `addresses` and `reworks`. Each rework references related records through `customerId` and `addressId`.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Calendar sample file
 
-### Code Splitting
+`src/calendarData.js` contains fictional demo events for testing calendar parsing and import. The calendar component reads this local sample directly; no Outlook account connection is required to try the demo. There is no need to create a separate calendar data file.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Use fictional names, addresses and job details for shared examples. Keep private calendar URLs and workplace data out of the repository.
 
-### Analyzing the Bundle Size
+## Build
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npm run build
+```
 
-### Making a Progressive Web App
+This checks that a production bundle can be generated. It does not mean the application or its experimental import workflow is complete.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Next steps
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Complete and verify the calendar import workflow.
+- Improve validation, error handling and duplicate detection.
+- Improve the interface and responsive layout.
+- Add further checks for the main user workflows.
