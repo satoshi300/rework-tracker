@@ -28,7 +28,7 @@ The current calendar workflow uses a local data file. It is not a live Microsoft
 - React and JavaScript
 - React Router
 - JSON Server as a local mock REST API
-- ical.js for calendar parsing
+- iCal.js for calendar parsing
 - CSS
 - Create React App tooling
 

@@ -156,7 +156,9 @@
       "addressId": 1,
       "customerId": 1,
       "uid": "demo-event-1@example.invalid",
-      "id": 1
+      "id": 1,
+      "time": "5",
+      "price": "60"
     },
     {
       "jobNumber": "DEMO101-02",
@@ -164,7 +166,9 @@
       "addressId": 2,
       "customerId": 2,
       "uid": "demo-event-2@example.invalid",
-      "id": 2
+      "id": 2,
+      "time": "15",
+      "price": "150"
     },
     {
       "jobNumber": "DEMO102-03",
@@ -172,7 +176,9 @@
       "addressId": 3,
       "customerId": 3,
       "uid": "demo-event-3@example.invalid",
-      "id": 3
+      "id": 3,
+      "time": "5",
+      "price": "55"
     },
     {
       "jobNumber": "DEMO105-02",

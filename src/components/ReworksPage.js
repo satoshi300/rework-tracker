@@ -1,13 +1,23 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+
+import { getReworks, deleteRework } from '../providers/provider'
 import ReworksTable from "./ReworksTable";
 import ReworkForm from "./ReworkForm";
 
-export const ReworksPage = ({ customers, addresses, onReworkAdded, error, reworks, onReworkUpdated, onReworkDelete }) => {
+export const ReworksPage = ({ customers, addresses, }) => {
 
+    const [reworks, setReworks] = useState([])
     const [editedRework, setEditedRework] = useState(null)
     const [searchQuery, setSearchQuery] = useState('')
+    const [error, setError] = useState(null)
 
     const normalizeQuery = searchQuery.toLowerCase().trim()
+
+    useEffect(() => {
+        getReworks()
+            .then(data => setReworks(data))
+            .catch(() => setError("Failed to load data"))
+    }, [])
 
     const filteredReworks = reworks.filter(rework => {
         const customer = customers.find(customer => String(customer.id) === String(rework.customerId)
@@ -21,12 +31,36 @@ export const ReworksPage = ({ customers, addresses, onReworkAdded, error, rework
             fullAddress.includes(normalizeQuery))
     })
 
+    const handleDeleteRework = (id) => {
+        if (!window.confirm("Are you sure you want to delete this rework?")) {
+            return;
+        }
+        return deleteRework(id)
+            .then(() => {
+                setReworks(reworks.filter(rework => rework.id !== id))
+                return true;
+            })
+            .catch(() => {
+                setError("Failed to delete rework.")
+                return false;
+            })
+    }
+
     const handleDelete = async (id) => {
-        const wasDeleted = await onReworkDelete(id);
+        const wasDeleted = await handleDeleteRework(id);
         if (wasDeleted === true && editedRework?.id === id) {
             setEditedRework(null)
         }
     }
+
+    const handleReworkAdded = (newRework) => {
+        setReworks([...reworks, newRework])
+    }
+
+    const handleReworkUpdated = (updatedRework) => {
+        setReworks(reworks.map(rework => rework.id === updatedRework.id ? updatedRework : rework))
+    }
+
 
     return (
         <main className='App'>
@@ -36,7 +70,7 @@ export const ReworksPage = ({ customers, addresses, onReworkAdded, error, rework
             <h2>Reworks: </h2>
             {!error && <ReworksTable reworks={filteredReworks} customers={customers} addresses={addresses} onEdit={setEditedRework} onDelete={handleDelete} />}
             {error && <p>{error} </p>}
-            <ReworkForm customers={customers} addresses={addresses} onReworkAdded={onReworkAdded} editedRework={editedRework} onReworkUpdated={onReworkUpdated}
+            <ReworkForm customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} editedRework={editedRework} onReworkUpdated={handleReworkUpdated}
                 onEditFinished={() => setEditedRework(null)} />
         </main>
     )

@@ -1,5 +1,5 @@
 import React from "react"
-import { deleteRework } from "../providers/provider";
+import { deleteRework, updateRework } from "../providers/provider";
 
 
 function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
@@ -17,6 +17,8 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
                         <th>Status</th>
                         <th>Date</th>
                         <th>Actions</th>
+                        <th>Payment</th>
+                        <th>Total</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -24,6 +26,22 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
                         const customer = customers.find(customer => String(customer.id) === String(item.customerId))
 
                         const address = addresses.find(address => address.id === item.addressId)
+                        const dateNormalization = item.scheduledAt && new Date(item.scheduledAt).toLocaleString('en-AU', {
+                            timeZone: 'Australia/Brisbane'
+                        })
+
+                        console.log(dateNormalization, item.scheduledAt)
+                        const handleSave = (event, id) => {
+                            const time = event.target.previousElementSibling.previousElementSibling.value;
+                            const price = event.target.previousElementSibling.value
+                            updateRework(id, {
+                                time: time,
+                                price: price,
+                            })
+
+                            console.log(time)
+                        }
+
                         return (
                             <tr key={item.id}>
                                 <td>{item?.jobNumber}</td>
@@ -31,16 +49,18 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
                                 <td>{address?.streetAddress} {address?.suburb} {address?.state} {address?.postcode}</td>
                                 <td>{item?.notes} </td>
                                 <td>{item?.status} </td>
-                                <td>{item?.scheduledAt}</td>
-                                <td>
+                                <td>{dateNormalization}</td>
+                                < td >
                                     <button type="button" onClick={() => onEdit(item)}>Edit</button>
                                     <button type="button" onClick={() => onDelete(item.id)}>Delete</button>
                                 </td>
+                                <td>Time: <input defaultValue={item.time ?? 0} />, Price: <input defaultValue={item.price ?? 55} /> <button type="button" onClick={(event) => handleSave(event, item.id)}>Save</button></td>
+                                <td>$ {item.time * item.price}</td>
                             </tr>
                         );
                     })}
                 </tbody>
-            </table>
+            </table >
         </section >
     );
 }

@@ -77,10 +77,7 @@ export const LoadOutlookComponent = () => {
             const restAddress = await isSetAddress(suggestedAddress.streetAddress, suggestedAddress.postcode, suggestedAddress.suburb)
             console.log(restAddress, 'address')
 
-
             const restCustomerName = await isSetCustomer(suggestedName.name)
-
-            // podobny warunek bedzie w customer, jelsi istnieje to pobieramy ID jaesli nie to tworzymy i zapisujemy ID utwrzonego
 
             if (restAddress) {
                 suggestedAddress.id = restAddress;
@@ -95,6 +92,7 @@ export const LoadOutlookComponent = () => {
                 const resp = await addCustomer(suggestedName)
                 suggestedName.id = resp.id
             }
+            suggestedName.id = suggestedAddress.id
 
             const scheduledAt = event.startDate.toJSDate();
 

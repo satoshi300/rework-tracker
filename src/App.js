@@ -5,7 +5,7 @@ import {
   Route,
 } from 'react-router-dom';
 
-import { getCustomers, getAddresses, getReworks, deleteRework } from './providers/provider';
+import { getCustomers, getAddresses } from './providers/provider';
 import { ReworksPage } from './components/ReworksPage';
 import { CustomerPage } from './components/CustomerPage';
 
@@ -18,7 +18,6 @@ import { LoadOutlookComponent } from './components/LoadOutlookCalendar';
 export const App = () => {
   const [customers, setCustomers] = useState([])
   const [addresses, setAddresses] = useState([])
-  const [reworks, setReworks] = useState([])
   const [error, setError] = useState(null)
 
   useEffect(() => {
@@ -33,37 +32,8 @@ export const App = () => {
       .catch(() => setError("Failed to load data"))
   }, [])
 
-  useEffect(() => {
-    getReworks()
-      .then(data => setReworks(data))
-      .catch(() => setError("Failed to load data"))
-  }, [])
-
-  const handleReworkAdded = (newRework) => {
-    setReworks([...reworks, newRework])
-  }
-
   const handleAddressAdded = (newAddress) => {
     setAddresses([...addresses, newAddress])
-  }
-
-  const handleReworkUpdated = (updatedRework) => {
-    setReworks(reworks.map(rework => rework.id === updatedRework.id ? updatedRework : rework))
-  }
-
-  const handleDeleteRework = (id) => {
-    if (!window.confirm("Are you sure you want to delete this rework?")) {
-      return;
-    }
-    return deleteRework(id)
-      .then(() => {
-        setReworks(reworks.filter(rework => rework.id !== id))
-        return true;
-      })
-      .catch(() => {
-        setError("Failed to delete rework.")
-        return false;
-      })
   }
 
   return (
@@ -74,8 +44,8 @@ export const App = () => {
         <Route path='/download'>
           <LoadOutlookComponent />
         </Route>
-        <Route exact path="/">
-          <ReworksPage reworks={reworks} error={error} customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} onReworkUpdated={handleReworkUpdated} onReworkDelete={handleDeleteRework} />
+        <Route exact path="/reworks">
+          <ReworksPage customers={customers} addresses={addresses} />
         </Route>
         <Route exact path="/customers">
           <CustomerPage
