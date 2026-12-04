@@ -1,14 +1,15 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import "../styles/Navigation.css";
 
 export const Navigation = () => {
     return (
-        <nav>
-            <ul>
-                <li> Go to <Link to="/customers">Customers</Link></li>
-                <li> Go to <Link to="/addresses">Addresses</Link></li>
-                <li> Go to <Link to="/reworks">Reworks</Link></li>
-                <li> Go to <Link to="/download">Download</Link></li>
+        <nav className="navigation">
+            <ul className="navigation__list">
+                <li><NavLink activeClassName="navigation__link--active" to="/customers">Customers</NavLink></li>
+                <li><NavLink activeClassName="navigation__link--active" to="/addresses">Addresses</NavLink></li>
+                <li><NavLink activeClassName="navigation__link--active" to="/reworks">Reworks</NavLink></li>
+                <li><NavLink activeClassName="navigation__link--active" to="/download">Download</NavLink></li>
             </ul>
         </nav>
     )

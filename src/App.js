@@ -12,7 +12,7 @@ import { CustomerPage } from './components/CustomerPage';
 import { AddressesPage } from './components/AddressesPage';
 import { Navigation } from './components/Navigation';
 
-import './App.css';
+import './styles/App.css';
 import { LoadOutlookComponent } from './components/LoadOutlookCalendar';
 
 export const App = () => {
