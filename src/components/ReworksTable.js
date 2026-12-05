@@ -1,13 +1,13 @@
 import React from "react"
 import { deleteRework, updateRework } from "../providers/provider";
+import '../styles/ReworksTable.css'
 
 
 function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
 
     return (
-        <section >
-
-            <table>
+        <section className="reworks-table">
+            <table className="reworks-table__table">
                 <thead>
                     <tr>
                         <th>Job number</th>
@@ -44,7 +44,7 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
 
                         return (
                             <tr key={item.id}>
-                                <td>{item?.jobNumber}</td>
+                                <td className="reworks-table__job-number">{item?.jobNumber}</td>
                                 <td>{customer?.name}</td>
                                 <td>{address?.streetAddress} {address?.suburb} {address?.state} {address?.postcode}</td>
                                 <td>{item?.notes} </td>

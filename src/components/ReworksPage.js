@@ -68,10 +68,10 @@ export const ReworksPage = ({ customers, addresses, }) => {
             <input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
             {!error && filteredReworks.length === 0 && <p>No reworks found.</p>}
             <h2>Reworks: </h2>
-            {!error && <ReworksTable reworks={filteredReworks} customers={customers} addresses={addresses} onEdit={setEditedRework} onDelete={handleDelete} />}
-            {error && <p>{error} </p>}
             <ReworkForm customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} editedRework={editedRework} onReworkUpdated={handleReworkUpdated}
                 onEditFinished={() => setEditedRework(null)} />
+            {!error && <ReworksTable reworks={filteredReworks} customers={customers} addresses={addresses} onEdit={setEditedRework} onDelete={handleDelete} />}
+            {error && <p>{error} </p>}
         </main>
     )
 }
