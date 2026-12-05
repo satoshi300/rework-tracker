@@ -51,10 +51,11 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
                                 <td>{item?.status} </td>
                                 <td>{dateNormalization}</td>
                                 < td >
-                                    <button type="button" onClick={() => onEdit(item)}>Edit</button>
-                                    <button type="button" onClick={() => onDelete(item.id)}>Delete</button>
+                                    <button className="reworks-table__button" type="button" onClick={() => onEdit(item)}>Edit</button>
+                                    <button className="reworks-table__button reworks-table__button--delete" type="button" onClick={() => onDelete(item.id)}>Delete</button>
                                 </td>
-                                <td>Time: <input defaultValue={item.time ?? 0} />, Price: <input defaultValue={item.price ?? 55} /> <button type="button" onClick={(event) => handleSave(event, item.id)}>Save</button></td>
+                                <td>Time: <input defaultValue={item.time ?? 0} />, Price: <input defaultValue={item.price ?? 55} />
+                                    <button className="reworks-table__button" type="button" onClick={(event) => handleSave(event, item.id)}>Save</button></td>
                                 <td>$ {item.time * item.price}</td>
                             </tr>
                         );
