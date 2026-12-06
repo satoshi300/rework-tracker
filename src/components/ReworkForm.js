@@ -110,9 +110,12 @@ function ReworkForm({ customers, addresses, onReworkAdded, editedRework, onRewor
                 </select>
             </label>
             <label className="rework-form__field" htmlFor="notes">Notes: <input className="rework-form__input" type="text" id="notes" value={notes} onChange={handleNotesChange} required /></label>
-            {editedRework && <button className="rework-form__button" type="button" onClick={onEditFinished}>Cancel</button>}
-            <button className="rework-form__button" type="submit">Submit</button>
-            {error && <p>{error}</p>}
+            <div className="rework-form__actions">
+                {editedRework && <button className="rework-form__button" type="button" onClick={onEditFinished}>Cancel</button>}
+                <button className="rework-form__button" type="submit">Submit</button>
+                {error && <p>{error}</p>}
+            </div>
+
         </form>
     )
 }
