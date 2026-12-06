@@ -104,7 +104,7 @@
 @media (max-width:768px) {
     .reworks-table {
         padding: 5px;
-        margin: 10px 5px;
+        margin: 10px 15px;
     }
 
     .reworks-table__table {
@@ -122,3 +122,6 @@
 
     }
 }
+
+
+

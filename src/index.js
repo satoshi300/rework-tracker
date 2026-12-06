@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 // import '@mantine/core/styles.css';
 // import { MantineProvider } from '@mantine/core';
 // import { theme } from 'theme'
+import './styles/index.css';
 
 
 import { App } from './App';

@@ -279,6 +279,30 @@
       "customerId": 7,
       "uid": "demo-event-23@example.invalid",
       "id": 19
+    },
+    {
+      "jobNumber": "DEMO100-01",
+      "scheduledAt": "2026-12-08T21:00:00.000Z",
+      "addressId": 1,
+      "customerId": 1,
+      "uid": "demo-event-1@example.invalid",
+      "id": 20
+    },
+    {
+      "jobNumber": "DEMO101-02",
+      "scheduledAt": "2026-12-09T22:00:00.000Z",
+      "addressId": 2,
+      "customerId": 2,
+      "uid": "demo-event-2@example.invalid",
+      "id": 21
+    },
+    {
+      "jobNumber": "DEMO102-03",
+      "scheduledAt": "2026-12-11T00:00:00.000Z",
+      "addressId": 3,
+      "customerId": 3,
+      "uid": "demo-event-3@example.invalid",
+      "id": 22
     }
   ]
 }
