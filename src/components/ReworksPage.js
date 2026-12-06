@@ -4,6 +4,8 @@ import { getReworks, deleteRework } from '../providers/provider'
 import ReworksTable from "./ReworksTable";
 import ReworkForm from "./ReworkForm";
 
+import '../styles/ReworksPage.css'
+
 export const ReworksPage = ({ customers, addresses, }) => {
 
     const [reworks, setReworks] = useState([])
@@ -63,9 +65,9 @@ export const ReworksPage = ({ customers, addresses, }) => {
 
 
     return (
-        <main className='App'>
+        <main className='reworks-page'>
             <h2>Search: </h2>
-            <input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
+            <input className="reworks-page__search-input" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
             {!error && filteredReworks.length === 0 && <p>No reworks found.</p>}
             <h2>Reworks: </h2>
             <ReworkForm customers={customers} addresses={addresses} onReworkAdded={handleReworkAdded} editedRework={editedRework} onReworkUpdated={handleReworkUpdated}

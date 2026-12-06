@@ -1,0 +1,22 @@
+.reworks-page {
+
+    text-align: center;
+
+}
+
+.reworks-page__search-input {
+    width: 400px;
+    min-width: 0;
+    max-width: calc(100% - 30px);
+    padding: 5px;
+    border-radius: 10px;
+    border: none;
+    background-color: #e0e0e0;
+    box-shadow: inset 2px 2px 4px #bebebe,
+        inset -2px -2px 4px #ffffff;
+    text-align: center;
+}
+
+.reworks-page__search-input:focus-visible {
+    outline: 2px solid #8a8a8a;
+}
