@@ -1,5 +1,6 @@
 import React from "react"
 import { deleteRework, updateRework } from "../providers/provider";
+
 import '../styles/ReworksTable.css'
 
 
@@ -44,7 +45,7 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
 
                         return (
                             <tr key={item.id}>
-                                <td className="reworks-table__job-number">{item?.jobNumber}</td>
+                                <td className="reworks-table__job-number reworks-table__actions">{item?.jobNumber}</td>
                                 <td>{customer?.name}</td>
                                 <td>{address?.streetAddress} {address?.suburb} {address?.state} {address?.postcode}</td>
                                 <td>{item?.notes} </td>
@@ -52,9 +53,9 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
                                 <td>{dateNormalization}</td>
                                 < td >
                                     <button className="reworks-table__button" type="button" onClick={() => onEdit(item)}>Edit</button>
-                                    <button className="reworks-table__button reworks-table__button--delete" type="button" onClick={() => onDelete(item.id)}>Delete</button>
+                                    <button className="reworks-table__button reworks-table__button--delete" type="button" onClick={() => deleteRework(item.id)}>Delete</button>
                                 </td>
-                                <td>Time: <input defaultValue={item.time ?? 0} />, Price: <input defaultValue={item.price ?? 55} />
+                                <td>Time: <input className="reworks-table__input" defaultValue={item.time ?? 0} /> Price: <input className="reworks-table__input" defaultValue={item.price ?? 55} />
                                     <button className="reworks-table__button" type="button" onClick={(event) => handleSave(event, item.id)}>Save</button></td>
                                 <td>$ {item.time * item.price}</td>
                             </tr>

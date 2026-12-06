@@ -10,6 +10,7 @@
 
 .reworks-table__table {
     min-width: 1100px;
+    margin: 0 auto;
 }
 
 .reworks-table__table th,
@@ -17,6 +18,7 @@
     padding: 5px 10px;
     text-align: left;
     vertical-align: top;
+
 }
 
 .reworks-table__table td {
@@ -25,7 +27,7 @@
 }
 
 .reworks-table__table th {
-    background-color: #cacaca;
+    background-color: #e0e0e0;
     border-bottom: 1px solid #8a8a8a;
 }
 
@@ -41,6 +43,10 @@
     white-space: nowrap;
 }
 
+.reworks-table__table tbody tr {
+    transition: background-color 0.15s;
+}
+
 .reworks-table__table tbody tr:hover {
     background-color: #d4d4d4;
 }
@@ -53,7 +59,8 @@
     background-color: #e0e0e0;
     box-shadow: 2px 3px 4px #bebebe,
         -2px -3px 4px #ffffff;
-
+    cursor: pointer;
+    transition: box-shadow 0.15s;
 }
 
 .reworks-table__button:focus-visible {
@@ -61,10 +68,57 @@
 }
 
 .reworks-table__button:hover {
-    box-shadow: inset 2px 3px 4px #bebebe,
-        inset -2px -3px 4px #ffffff;
+    box-shadow: inset 1px 2px 4px #bebebe,
+        inset -1px -2px 4px #ffffff;
 }
 
-.reworks-table__button--delete{
+.reworks-table__button:active {
+    box-shadow: inset 4px 4px 6px #bebebe,
+        inset -4px -4px 6px #ffffff;
+}
+
+.reworks-table__button--delete {
     color: #a12626;
+}
+
+.reworks-table__input {
+    width: 70px;
+    padding: 5px;
+    border-radius: 10px;
+    border: none;
+    background-color: #e0e0e0;
+    box-shadow: inset 2px 2px 4px #bebebe,
+        inset -2px -2px 4px #ffffff;
+    text-align: center;
+}
+
+.reworks-table__input:focus-visible {
+    outline: 2px solid #8a8a8a;
+}
+
+.reworks-table__actions {
+    white-space: nowrap;
+
+}
+
+@media (max-width:768px) {
+    .reworks-table {
+        padding: 5px;
+        margin: 10px 5px;
+    }
+
+    .reworks-table__table {
+        min-width: 970px;
+    }
+
+    .reworks-table__table th,
+    .reworks-table__table td {
+        padding: 2px 5px;
+        font-size: 14px;
+    }
+
+    .reworks-table__button {
+        margin: 0 5px;
+
+    }
 }
