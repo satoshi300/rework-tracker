@@ -151,36 +151,14 @@
   ],
   "reworks": [
     {
-      "jobNumber": "DEMO105-02",
-      "scheduledAt": "2026-12-12T23:00:00.000Z",
-      "addressId": 5,
-      "customerId": 5,
-      "uid": "demo-event-5@example.invalid",
-      "id": 4
-    },
-    {
-      "jobNumber": "DEMO107-04",
-      "scheduledAt": "2026-12-14T22:00:00.000Z",
-      "addressId": 7,
-      "customerId": 7,
-      "uid": "demo-event-7@example.invalid",
-      "id": 5
-    },
-    {
-      "jobNumber": "DEMO108-01",
-      "scheduledAt": "2026-12-15T23:00:00.000Z",
-      "addressId": 8,
-      "customerId": 8,
-      "uid": "demo-event-8@example.invalid",
-      "id": 6
-    },
-    {
       "jobNumber": "DEMO109-02",
       "scheduledAt": "2026-12-16T21:00:00.000Z",
       "addressId": 9,
       "customerId": 9,
       "uid": "demo-event-9@example.invalid",
-      "id": 7
+      "id": 7,
+      "time": "1",
+      "price": "55"
     },
     {
       "jobNumber": "DEMO110-03",
@@ -188,7 +166,9 @@
       "addressId": 10,
       "customerId": 10,
       "uid": "demo-event-10@example.invalid",
-      "id": 8
+      "id": 8,
+      "time": "5",
+      "price": "55"
     },
     {
       "jobNumber": "DEMO111-04",

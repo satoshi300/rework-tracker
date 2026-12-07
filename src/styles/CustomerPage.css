@@ -1,0 +1,38 @@
+.customers-page {
+    padding: 15px;
+}
+
+.customers-page__list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.customers-page__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 10px #bebebe,
+        -5px -5px 10px #ffffff;
+}
+
+.customers-page__details {
+    min-width: 0;
+}
+
+.customers-page__actions {
+    display: flex;
+    gap: 10px;
+}
+
+
+
+.customers-page__input {
+    width: 100%;
+    min-width: 0;
+}

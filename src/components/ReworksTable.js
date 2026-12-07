@@ -1,5 +1,6 @@
 import React from "react"
 import { deleteRework, updateRework } from "../providers/provider";
+// import { MantineProvider } from '@mantine/core';
 
 import '../styles/ReworksTable.css'
 
@@ -44,20 +45,36 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
                         }
 
                         return (
-                            <tr key={item.id}>
-                                <td className="reworks-table__job-number reworks-table__actions">{item?.jobNumber}</td>
-                                <td>{customer?.name}</td>
-                                <td>{address?.streetAddress} {address?.suburb} {address?.state} {address?.postcode}</td>
-                                <td>{item?.notes} </td>
-                                <td>{item?.status} </td>
-                                <td>{dateNormalization}</td>
-                                < td >
-                                    <button className="reworks-table__button" type="button" onClick={() => onEdit(item)}>Edit</button>
-                                    <button className="reworks-table__button reworks-table__button--delete" type="button" onClick={() => deleteRework(item.id)}>Delete</button>
+                            <tr className="reworks-table__row" key={item.id}>
+                                <td className="reworks-table__job-number">
+                                    <span className="reworks-table__label">Job number: </span>
+                                    {item?.jobNumber}
                                 </td>
-                                <td>Time: <input className="reworks-table__input" defaultValue={item.time ?? 0} /> Price: <input className="reworks-table__input" defaultValue={item.price ?? 55} />
-                                    <button className="reworks-table__button" type="button" onClick={(event) => handleSave(event, item.id)}>Save</button></td>
-                                <td>$ {item.time * item.price}</td>
+                                <td >
+                                    <span className="reworks-table__label">Customer name: </span>
+                                    {customer?.name}
+                                </td>
+                                <td>   <span className="reworks-table__label">Address: </span>{address?.streetAddress} {address?.suburb} {address?.state} {address?.postcode}
+                                </td>
+                                <td><span className="reworks-table__label">Notes: </span>
+                                    {item?.notes}
+                                </td>
+                                <td><span className="reworks-table__label">Status: </span>
+                                    {item?.status}
+                                </td>
+                                <td><span className="reworks-table__label">Date: </span>
+                                    {dateNormalization}
+                                </td>
+                                < td className="reworks-table__actions">
+                                    <button className="reworks-table__button" type="button" onClick={() => onEdit(item)}>Edit</button>
+                                    <button className="reworks-table__button reworks-table__button--delete" type="button" onClick={() => onDelete(item.id)}>Delete</button>
+                                </td>
+                                <td>
+                                    <div className="reworks-table__payment">
+                                        Time: <input className="reworks-table__input" defaultValue={item.time ?? 0} /> Price: <input className="reworks-table__input" defaultValue={item.price ?? 55} />                                        <button className="reworks-table__button" type="button" onClick={(event) => handleSave(event, item.id)}>Save</button>
+                                    </div>
+                                </td>
+                                <td><span className="reworks-table__label">Total: </span>$ {item.time * item.price}</td>
                             </tr>
                         );
                     })}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { CustomerForm } from "./CustomerForm";
 import { updateCustomer, getReworks, getCustomers, deleteCustomer, getAddresses } from "../providers/provider";
+import '../styles/CustomerPage.css'
 
 
 export const CustomerPage = () => {
@@ -91,26 +92,32 @@ export const CustomerPage = () => {
 
 
     return (
-        <>
+        <main className="customers-page">
             <h2>Customers</h2>
             {error && <p>{error}</p>}
             <CustomerForm loadCustomers={loadCustomers} />
-            <ul>
-                {customers.map(customer => <li key={customer.id}>{editCustomerId === customer.id ?
-                    <>
-                        <input type="text" value={editCustomerName} onChange={e => setEditCustomerName(e.target.value)} />
-                        <select value={editCustomerAddressId} onChange={handleAddressIdChange}>
-                            <option value="">Select address</option>
-                            {addresses.map(address => <option key={address.id} value={address.id}>{address.streetAddress} {address.suburb} {address.state} {address.postcode}</option>)}
-                        </select>
-                    </>
-                    : customer.name}
-                    {editCustomerId === customer.id && <button type='button' onClick={() => setEditCustomerId(null)}>Cancel</button>}
-                    {editCustomerId === customer.id && <button type='button' onClick={() => handleCustomerSave(customer.id)}>Save</button>}
-                    <button type="button" onClick={() => handleCustomerDelete(customer.id)}>Delete</button>
-                    <button type="button" onClick={() => handleCustomerEdit(customer.id)}>Edit</button>
+            <ul className="customers-page__list">
+                {customers.map(customer => <li className="customers-page__item" key={customer.id}>
+                    <div className="customers-page__details">
+                        {editCustomerId === customer.id ?
+                            <>
+                                <input className="customers-page__input" type="text" value={editCustomerName} onChange={e => setEditCustomerName(e.target.value)} />
+                                <select className="customers-page__input" value={editCustomerAddressId} onChange={handleAddressIdChange}>
+                                    <option value="">Select address</option>
+                                    {addresses.map(address => <option key={address.id} value={address.id}>{address.streetAddress} {address.suburb} {address.state} {address.postcode}</option>)}
+                                </select>
+                            </>
+                            : customer.name}
+                    </div>
+                    <div className="customers-page__actions">
+                        {editCustomerId === customer.id && <button type='button' onClick={() => setEditCustomerId(null)}>Cancel</button>}
+                        {editCustomerId === customer.id && <button type='button' onClick={() => handleCustomerSave(customer.id)}>Save</button>}
+
+                        <button type="button" onClick={() => handleCustomerDelete(customer.id)}>Delete</button>
+                        <button type="button" onClick={() => handleCustomerEdit(customer.id)}>Edit</button>
+                    </div>
                 </li>)}
             </ul>
-        </>
+        </main >
     )
 }

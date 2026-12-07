@@ -101,14 +101,22 @@
 
 }
 
+.reworks-table__label {
+    display: none;
+}
+
+
 @media (max-width:768px) {
+
     .reworks-table {
+
         padding: 5px;
         margin: 10px 15px;
     }
 
     .reworks-table__table {
-        min-width: 970px;
+        min-width: 0;
+        width: 100%;
     }
 
     .reworks-table__table th,
@@ -123,5 +131,48 @@
     }
 }
 
+@media (max-width:440px) {
+    .reworks-table__table thead {
+        display: none;
+    }
 
+    .reworks-table__row {
+        display: grid;
+        padding: 5px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 2px 2px 4px #bebebe,
+            -2px -2px 4px #ffffff;
+    }
 
+    .reworks-table__label {
+        display: inline;
+    }
+
+    .reworks-table__payment {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .reworks-table__input {
+        width: 100%;
+    }
+
+    .reworks-table__payment {
+        gap: 10px;
+    }
+
+    .reworks-table__payment .reworks-table__button {
+        grid-column: 2 / -1;
+    }
+
+    .reworks-table__button {
+        padding: 10px 16px;
+    }
+
+    .reworks-table__table td.reworks-table__actions {
+        padding-bottom: 10px;
+        padding-top: 10px;
+    }
+
+}
