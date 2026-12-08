@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react"
 
 import { addCustomer, getAddresses } from "../providers/provider"
+import '../styles/CustomerForm.css'
 
 export const CustomerForm = ({ loadCustomers }) => {
     const [fullName, setFullName] = useState('')
@@ -38,11 +39,11 @@ export const CustomerForm = ({ loadCustomers }) => {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="customer-form" onSubmit={handleSubmit}>
             <label htmlFor="fullName">Full name:
                 <input type="text" id="fullName" value={fullName} onChange={handleFullNameChange} required />
             </label>
-            <select onChange={handleAddressIdChange}>
+            <select className="customer-form__select" onChange={handleAddressIdChange}>
                 <option value="">Select an address</option>
                 {addresses.map(address => <option key={address.id} value={address.id}>{address.streetAddress} {address.suburb} {address.state} {address.postcode}</option>)}
             </select>
