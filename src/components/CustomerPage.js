@@ -97,7 +97,11 @@ export const CustomerPage = () => {
             {error && <p>{error}</p>}
             <CustomerForm loadCustomers={loadCustomers} />
             <ul className="customers-page__list">
-                {customers.map(customer => <li className="customers-page__item" key={customer.id}>
+                {customers.map(customer => <li 
+                className={`customers-page__item${editCustomerId === customer.id
+                        ? ' customers-page__item--editing'
+                        : ''
+                    }`} key={customer.id}>
                     <div className="customers-page__details">
                         {editCustomerId === customer.id ?
                             <>
@@ -110,11 +114,11 @@ export const CustomerPage = () => {
                             : customer.name}
                     </div>
                     <div className="customers-page__actions">
-                        {editCustomerId === customer.id && <button type='button' onClick={() => setEditCustomerId(null)}>Cancel</button>}
-                        {editCustomerId === customer.id && <button type='button' onClick={() => handleCustomerSave(customer.id)}>Save</button>}
+                        {editCustomerId === customer.id && <button className="customers-page__button" type='button' onClick={() => setEditCustomerId(null)}>Cancel</button>}
+                        {editCustomerId === customer.id && <button className="customers-page__button" type='button' onClick={() => handleCustomerSave(customer.id)}>Save</button>}
 
-                        <button type="button" onClick={() => handleCustomerDelete(customer.id)}>Delete</button>
-                        <button type="button" onClick={() => handleCustomerEdit(customer.id)}>Edit</button>
+                        <button className="customers-page__button" type="button" onClick={() => handleCustomerEdit(customer.id)}>Edit</button>
+                        <button className="customers-page__button customers-page__button--delete" type="button" onClick={() => handleCustomerDelete(customer.id)}>Delete</button>
                     </div>
                 </li>)}
             </ul>
