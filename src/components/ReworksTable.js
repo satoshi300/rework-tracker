@@ -44,9 +44,11 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
                             console.log(time)
                         }
 
+                        const totalPrice = item.time * item.price;
+
                         return (
                             <tr className="reworks-table__row" key={item.id}>
-                                <td className="reworks-table__job-number">
+                                <td style={{ "background-color": totalPrice > 0 ? "green" : "red" }} className="reworks-table__job-number">
                                     <span className="reworks-table__label">Job number: </span>
                                     {item?.jobNumber}
                                 </td>

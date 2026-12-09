@@ -40,14 +40,19 @@ export const CustomerForm = ({ loadCustomers }) => {
 
     return (
         <form className="customer-form" onSubmit={handleSubmit}>
-            <label htmlFor="fullName">Full name:
-                <input type="text" id="fullName" value={fullName} onChange={handleFullNameChange} required />
+            <label className="customer-form__field" htmlFor="fullName">Full name:
+                <input className="customer-form__input" type="text" id="fullName" value={fullName} onChange={handleFullNameChange} required />
             </label>
-            <select className="customer-form__select" onChange={handleAddressIdChange}>
-                <option value="">Select an address</option>
-                {addresses.map(address => <option key={address.id} value={address.id}>{address.streetAddress} {address.suburb} {address.state} {address.postcode}</option>)}
-            </select>
-            <button type="submit">Add customer</button>
+            <label className="customer-form__field" htmlFor="customerAddressId">
+                Address:
+                <select
+                    className="customer-form__input customer-form__input"
+                    id="customerAddressId"
+                    onChange={handleAddressIdChange}
+                >    <option value="">Select an address</option>
+                {addresses.map(address => <option key={address.id} value={address.id}>{address.streetAddress} {address.suburb} {address.state} {address.postcode}</option>)}</select></label>
+           
+            <button className="customer-form__button" type="submit">Add customer</button>
         </form>
     )
 }
