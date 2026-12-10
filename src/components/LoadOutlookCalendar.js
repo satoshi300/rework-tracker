@@ -3,6 +3,7 @@ import data from "../calendarData";
 import ICAL from "ical.js";
 import { isSetRework, addRework, getAddresses, isSetCustomer, isSetAddress, addAddress, addCustomer } from "../providers/provider";
 import { AddressForm } from "./AddressForm";
+import '../styles/LoadOutlookCalendar.css'
 
 
 export const LoadOutlookComponent = ({ onImportFinished }) => {
@@ -130,7 +131,7 @@ export const LoadOutlookComponent = ({ onImportFinished }) => {
 
     return (
         <>
-            <button type="button" onClick={handleDownload}>Download Calendar</button>
+            <button className="load-outlook-calendar__button" type="button" onClick={handleDownload}>Download Calendar</button>
             {error && <p>{error}</p>}
             <ul>
                 {importedReworks.map(rework => <li key={rework.uid}>{rework.jobNumber} {rework.customerName} {rework.location} {rework.scheduledAt.toLocaleString('en-AU', { timeZone: 'Australia/Brisbane' })} {rework.addressId ? "Address matched" : "Address needs review"}

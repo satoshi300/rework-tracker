@@ -9,7 +9,7 @@ export const Navigation = () => {
                 <li><NavLink activeClassName="navigation__link--active" to="/customers">Customers</NavLink></li>
                 <li><NavLink activeClassName="navigation__link--active" to="/addresses">Addresses</NavLink></li>
                 <li><NavLink activeClassName="navigation__link--active" to="/reworks">Reworks</NavLink></li>
-                <li><NavLink activeClassName="navigation__link--active" to="/download">Download</NavLink></li>
+                {/* <li><NavLink activeClassName="navigation__link--active" to="/download">Download</NavLink></li> */}
             </ul>
         </nav>
     )

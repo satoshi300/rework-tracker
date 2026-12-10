@@ -38,12 +38,12 @@ export const App = () => {
 
   return (
     <Router>
-      <h1>Rework Tracker</h1>
+      <h1 className='app__title'>Rework Tracker</h1>
       <Navigation />
       <Switch>
-        <Route path='/download'>
+        {/* <Route path='/download'>
           <LoadOutlookComponent />
-        </Route>
+        </Route> */}
         <Route exact path="/reworks">
           <ReworksPage customers={customers} addresses={addresses} />
         </Route>

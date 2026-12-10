@@ -7,20 +7,17 @@
 .navigation__list {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 24px;
-    margin: 0;
-    padding: 0;
+    margin-bottom: 20px;
     list-style: none;
-    
+
 }
 
 .navigation__list>li {
     flex-shrink: 0;
-    }
-
-.navigation__item {
-   
 }
+
 
 .navigation a {
     display: inline-block;

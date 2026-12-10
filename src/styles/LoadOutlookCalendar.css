@@ -1,0 +1,21 @@
+
+.load-outlook-calendar__button {
+    
+    padding: 8px 24px;
+    border-radius: 10px;
+    border: none;
+    background-color: #e0e0e0;
+    box-shadow: 2px 3px 4px #bebebe,
+        -2px -3px 4px #ffffff;
+    cursor: pointer;
+    transition: box-shadow 0.15s;
+}
+
+.load-outlook-calendar__button:hover {
+    box-shadow: inset 1px 2px 4px #bebebe,
+        inset -1px -2px 4px #ffffff;
+}
+
+.load-outlook-calendar__button:focus-visible {
+    outline: auto;
+}

@@ -53,8 +53,8 @@
 
 .reworks-table__button {
     margin: 0 8px;
-    padding: 5px 10px;
-    border-radius: 15px;
+    padding: 5px 15px;
+    border-radius: 10px;
     border: none;
     background-color: #e0e0e0;
     box-shadow: 2px 3px 4px #bebebe,
@@ -105,11 +105,16 @@
     display: none;
 }
 
+.reworks-table__payment {
+    display: grid;
+    grid-template-columns: auto 70px auto 70px auto;
+    align-items: center;
+    gap: 10px;
+}
 
 @media (max-width:768px) {
 
     .reworks-table {
-
         padding: 5px;
         margin: 10px 15px;
     }
