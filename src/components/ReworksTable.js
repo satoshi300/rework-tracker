@@ -40,6 +40,7 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete, onPayme
                                 price: price,
                             })
                             .then(()=>onPaymentSaved())
+                            .catch((err)=>console.error(err))
 
                         }
 
