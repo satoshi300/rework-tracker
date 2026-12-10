@@ -1,0 +1,27 @@
+.addresses-page {
+    max-width: 1100px;
+    padding: 20px;
+    margin: 0 auto;
+}
+
+.addresses-page__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    list-style: none;
+}
+
+.addresses-page__item {
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 10px #bebebe,
+        -5px -5px 10px #ffffff;
+}
+
+@media (max-width:440px) {
+    .addresses-page__list {
+        grid-template-columns: 1fr;
+
+    }
+
+}

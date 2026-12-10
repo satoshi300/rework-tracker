@@ -2,6 +2,8 @@ import React, { useState } from "react";
 
 import { addAddress } from "../providers/provider";
 
+import '../styles/AddressForm.css'
+
 export const AddressForm = ({ onAddressAdded, initialAddress }) => {
     const [streetAddress, setStreetAddress] = useState(initialAddress?.streetAddress ?? '');
     const [postcode, setPostcode] = useState(initialAddress?.postcode ?? '');
@@ -34,19 +36,18 @@ export const AddressForm = ({ onAddressAdded, initialAddress }) => {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-
-            <label htmlFor="streetAddress">Address:
-                <input type="text" id="streetAddress" value={streetAddress} onChange={(e) => setStreetAddress(e.target.value)} required />
+        <form className="address-form" onSubmit={handleSubmit}>
+            <label className="address-form__label" htmlFor="streetAddress">Address:
+                <input className="address-form__input" type="text" id="streetAddress" value={streetAddress} onChange={(e) => setStreetAddress(e.target.value)} required />
             </label>
-            <label htmlFor="suburb">Suburb:
-                <input type="text" id="suburb" value={suburb} onChange={(e) => setSuburb(e.target.value)} required />
+            <label className="address-form__label" htmlFor="suburb">Suburb:
+                <input className="address-form__input" type="text" id="suburb" value={suburb} onChange={(e) => setSuburb(e.target.value)} required />
             </label>
-            <label htmlFor="postcode">Postcode:
-                <input type="text" id="postcode" value={postcode} onChange={(e) => setPostcode(e.target.value)} required />
+            <label className="address-form__label" htmlFor="postcode">Postcode:
+                <input className="address-form__input" type="text" id="postcode" value={postcode} onChange={(e) => setPostcode(e.target.value)} required />
             </label>
-            <label htmlFor="addressState">State:
-                <select name="addressState" id="addressState" value={State} onChange={handleChange} required>
+            <label className="address-form__label" htmlFor="addressState">State:
+                <select className="address-form__input" name="addressState" id="addressState" value={State} onChange={handleChange} required>
                     <option value="">Select a state</option>
                     <option value="QLD">QLD</option>
                     <option value="NSW">NSW</option>
@@ -56,7 +57,7 @@ export const AddressForm = ({ onAddressAdded, initialAddress }) => {
                     <option value="VIC">VIC</option>
                 </select>
             </label>
-            <button type="submit">Add address</button>
+            <button className="address-form__button" type="submit">Add address</button>
         </form>
     )
 }
