@@ -1,11 +1,10 @@
 import React from "react"
-import { deleteRework, updateRework } from "../providers/provider";
-// import { MantineProvider } from '@mantine/core';
+import { updateRework } from "../providers/provider";
 
 import '../styles/ReworksTable.css'
 
 
-function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
+function ReworksTable({ reworks, customers, addresses, onEdit, onDelete, onPaymentSaved }) {
 
     return (
         <section className="reworks-table">
@@ -40,8 +39,8 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete }) {
                                 time: time,
                                 price: price,
                             })
+                            .then(()=>onPaymentSaved())
 
-                            console.log(time)
                         }
 
                         const totalPrice = item.time * item.price;
