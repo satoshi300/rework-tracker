@@ -13,7 +13,6 @@ import { AddressesPage } from './components/AddressesPage';
 import { Navigation } from './components/Navigation';
 
 import './styles/App.css';
-import { LoadOutlookComponent } from './components/LoadOutlookCalendar';
 
 export const App = () => {
   const [customers, setCustomers] = useState([])
@@ -44,7 +43,7 @@ export const App = () => {
         {/* <Route path='/download'>
           <LoadOutlookComponent />
         </Route> */}
-        <Route exact path="/reworks">
+        <Route exact path="/">
           <ReworksPage customers={customers} addresses={addresses} />
         </Route>
         <Route exact path="/customers">

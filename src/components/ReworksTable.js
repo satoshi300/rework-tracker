@@ -6,6 +6,8 @@ import '../styles/ReworksTable.css'
 
 function ReworksTable({ reworks, customers, addresses, onEdit, onDelete, onPaymentSaved }) {
 
+    let reworkTotalPrice = 0;
+
     return (
         <section className="reworks-table">
             <table className="reworks-table__table">
@@ -39,16 +41,21 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete, onPayme
                                 time: time,
                                 price: price,
                             })
-                            .then(()=>onPaymentSaved())
-                            .catch((err)=>console.error(err))
+                                .then(() => onPaymentSaved())
+                                .catch((err) => console.error(err))
 
                         }
 
                         const totalPrice = item.time * item.price;
 
+                        if (totalPrice > 0) {
+                            reworkTotalPrice += totalPrice;
+                        }
+
+
                         return (
                             <tr className="reworks-table__row" key={item.id}>
-                                <td style={{ "background-color": totalPrice > 0 ? "green" : "red" }} className="reworks-table__job-number">
+                                <td style={{ "backgroundColor": totalPrice > 0 ? "green" : "red" }} className="reworks-table__job-number">
                                     <span className="reworks-table__label">Job number: </span>
                                     {item?.jobNumber}
                                 </td>
@@ -81,6 +88,7 @@ function ReworksTable({ reworks, customers, addresses, onEdit, onDelete, onPayme
                         );
                     })}
                 </tbody>
+                <tfoot className="reworks-table__tfoot"><tr><td colSpan={7}>$ {reworkTotalPrice}</td></tr></tfoot>
             </table >
         </section >
     );

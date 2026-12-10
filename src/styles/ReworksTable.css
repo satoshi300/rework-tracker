@@ -105,6 +105,12 @@
     display: none;
 }
 
+.reworks-table__tfoot {
+    position: sticky;
+    bottom: 0;
+    
+}
+
 .reworks-table__payment {
     display: grid;
     grid-template-columns: auto 70px auto 70px auto;

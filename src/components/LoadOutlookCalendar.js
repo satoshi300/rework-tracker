@@ -12,6 +12,8 @@ export const LoadOutlookComponent = ({ onImportFinished }) => {
     const [addresses, setAddresses] = useState([]);
     const [error, setError] = useState('');
     const [addressCreationEventId, setAddressCreationEventId] = useState(null);
+    const [totalReworks, setTotalReworks] = useState(0);
+    const [totalLoadedReworks, setTotalLoadedReworks] = useState(0);
 
     useEffect(() => {
         isSetRework('MAW1001')
@@ -41,6 +43,9 @@ export const LoadOutlookComponent = ({ onImportFinished }) => {
 
         const normalize = value =>
             String(value ?? '').toLowerCase().trim().replace(/\s+/g, ' ');
+
+        let total = 0;
+        let loaded = 0;
 
         for (const vevent of vevents) {
             const event = new ICAL.Event(vevent);
@@ -91,6 +96,8 @@ export const LoadOutlookComponent = ({ onImportFinished }) => {
             const scheduledAt = event.startDate.toJSDate();
 
             if (event.summary.includes("Rework / Warranty")) {
+                total++;
+
 
                 const importedRework = {
                     jobNumber: jobNumber,
@@ -110,12 +117,15 @@ export const LoadOutlookComponent = ({ onImportFinished }) => {
                 const reworkExists = await isSetRework(jobNumber);
 
                 if (!reworkExists) {
+                    loaded++;
                     await addRework(importedRework);
                 }
 
             }
         }
         setImportedReworks(parsedReworks)
+        setTotalReworks(total)
+        setTotalLoadedReworks(loaded)
         onImportFinished();
     }
 
@@ -131,7 +141,8 @@ export const LoadOutlookComponent = ({ onImportFinished }) => {
 
     return (
         <>
-            <button className="load-outlook-calendar__button" type="button" onClick={handleDownload}>Download Calendar</button>
+
+            <button className="load-outlook-calendar__button" type="button" onClick={handleDownload}>Download Calendar loaded {totalLoadedReworks} / total {totalReworks}</button>
             {error && <p>{error}</p>}
             <ul>
                 {importedReworks.map(rework => <li key={rework.uid}>{rework.jobNumber} {rework.customerName} {rework.location} {rework.scheduledAt.toLocaleString('en-AU', { timeZone: 'Australia/Brisbane' })} {rework.addressId ? "Address matched" : "Address needs review"}

@@ -152,88 +152,14 @@
   ],
   "reworks": [
     {
-      "jobNumber": "DEMO100-01",
-      "scheduledAt": "2026-12-08T21:00:00.000Z",
-      "addressId": 1,
-      "customerId": 1,
-      "uid": "demo-event-1@example.invalid",
-      "id": 1,
-      "time": "5",
-      "price": "55"
-    },
-    {
-      "jobNumber": "DEMO101-02",
-      "scheduledAt": "2026-12-09T22:00:00.000Z",
-      "addressId": 2,
-      "customerId": 2,
-      "uid": "demo-event-2@example.invalid",
-      "id": 2,
-      "time": "10",
-      "price": "55"
-    },
-    {
-      "jobNumber": "DEMO102-03",
-      "scheduledAt": "2026-12-11T00:00:00.000Z",
-      "addressId": 3,
-      "customerId": 3,
-      "uid": "demo-event-3@example.invalid",
-      "id": 3
-    },
-    {
-      "jobNumber": "DEMO105-02",
-      "scheduledAt": "2026-12-12T23:00:00.000Z",
-      "addressId": 5,
-      "customerId": 5,
-      "uid": "demo-event-5@example.invalid",
-      "id": 4
-    },
-    {
-      "jobNumber": "DEMO107-04",
-      "scheduledAt": "2026-12-14T22:00:00.000Z",
-      "addressId": 7,
-      "customerId": 7,
-      "uid": "demo-event-7@example.invalid",
-      "id": 5
-    },
-    {
-      "jobNumber": "DEMO108-01",
-      "scheduledAt": "2026-12-15T23:00:00.000Z",
-      "addressId": 8,
-      "customerId": 8,
-      "uid": "demo-event-8@example.invalid",
-      "id": 6
-    },
-    {
-      "jobNumber": "DEMO109-02",
-      "scheduledAt": "2026-12-16T21:00:00.000Z",
-      "addressId": 9,
-      "customerId": 9,
-      "uid": "demo-event-9@example.invalid",
-      "id": 7
-    },
-    {
-      "jobNumber": "DEMO110-03",
-      "scheduledAt": "2026-12-17T22:00:00.000Z",
-      "addressId": 10,
-      "customerId": 10,
-      "uid": "demo-event-10@example.invalid",
-      "id": 8
-    },
-    {
-      "jobNumber": "DEMO111-04",
-      "scheduledAt": "2026-12-18T23:00:00.000Z",
-      "addressId": 11,
-      "customerId": 11,
-      "uid": "demo-event-11@example.invalid",
-      "id": 9
-    },
-    {
       "jobNumber": "DEMO113-02",
       "scheduledAt": "2026-12-20T22:00:00.000Z",
       "addressId": 13,
       "customerId": 5,
       "uid": "demo-event-13@example.invalid",
-      "id": 10
+      "id": 10,
+      "time": "5",
+      "price": "55"
     },
     {
       "jobNumber": "DEMO114-03",
@@ -306,6 +232,78 @@
       "customerId": 7,
       "uid": "demo-event-23@example.invalid",
       "id": 19
+    },
+    {
+      "jobNumber": "DEMO100-01",
+      "scheduledAt": "2026-12-08T21:00:00.000Z",
+      "addressId": 1,
+      "customerId": 1,
+      "uid": "demo-event-1@example.invalid",
+      "id": 20
+    },
+    {
+      "jobNumber": "DEMO101-02",
+      "scheduledAt": "2026-12-09T22:00:00.000Z",
+      "addressId": 2,
+      "customerId": 2,
+      "uid": "demo-event-2@example.invalid",
+      "id": 21
+    },
+    {
+      "jobNumber": "DEMO102-03",
+      "scheduledAt": "2026-12-11T00:00:00.000Z",
+      "addressId": 3,
+      "customerId": 3,
+      "uid": "demo-event-3@example.invalid",
+      "id": 22
+    },
+    {
+      "jobNumber": "DEMO105-02",
+      "scheduledAt": "2026-12-12T23:00:00.000Z",
+      "addressId": 5,
+      "customerId": 5,
+      "uid": "demo-event-5@example.invalid",
+      "id": 23
+    },
+    {
+      "jobNumber": "DEMO107-04",
+      "scheduledAt": "2026-12-14T22:00:00.000Z",
+      "addressId": 7,
+      "customerId": 7,
+      "uid": "demo-event-7@example.invalid",
+      "id": 24
+    },
+    {
+      "jobNumber": "DEMO108-01",
+      "scheduledAt": "2026-12-15T23:00:00.000Z",
+      "addressId": 8,
+      "customerId": 8,
+      "uid": "demo-event-8@example.invalid",
+      "id": 25
+    },
+    {
+      "jobNumber": "DEMO109-02",
+      "scheduledAt": "2026-12-16T21:00:00.000Z",
+      "addressId": 9,
+      "customerId": 9,
+      "uid": "demo-event-9@example.invalid",
+      "id": 26
+    },
+    {
+      "jobNumber": "DEMO110-03",
+      "scheduledAt": "2026-12-17T22:00:00.000Z",
+      "addressId": 10,
+      "customerId": 10,
+      "uid": "demo-event-10@example.invalid",
+      "id": 27
+    },
+    {
+      "jobNumber": "DEMO111-04",
+      "scheduledAt": "2026-12-18T23:00:00.000Z",
+      "addressId": 11,
+      "customerId": 11,
+      "uid": "demo-event-11@example.invalid",
+      "id": 28
     }
   ]
 }
